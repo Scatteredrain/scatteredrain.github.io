@@ -1,8 +1,8 @@
 ---
 title: "CARVE: Cross-Slice Anisotropic Reallocation of Visual Evidence for Efficient 3D Medical Volume Understanding"
 rank: 4
-venue: "arXiv"
-venue_note: "2026 · Preprint"
+venue: "AAAI 2027"
+venue_note: "Accepted"
 authors:
   - name: "Zhenyu Yi"
     note: "first"

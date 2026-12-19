@@ -1,16 +1,30 @@
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item"><a href="#about-me">Homepage</a></li>
-          {% for link in site.data.navigation.main %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
+<header class="masthead">
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.author.name }} home">
+      <svg width="43" height="40" viewBox="0 0 48 44" fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="13" r="8.3" fill="#ffc65a"/>
+        <path d="M32 1v2M42 4l-2 2m6 7h-3" stroke="#edab33" stroke-width="2.3"/>
+        <path d="M12 31a8.4 8.4 0 0 1-1.1-16.7 12.2 12.2 0 0 1 23.5 2.4A7.2 7.2 0 1 1 35 31Z" fill="#deefff"/>
+        <path d="M10 30a7.9 7.9 0 0 1 .8-15.7 11.8 11.8 0 0 1 23 2.2A7 7 0 1 1 35 30h-3" stroke="#20497c" stroke-width="2.9"/>
+        <path d="m16 28-3 6m11-6-5.5 11m10-5-2.8 5.5" stroke="#4086cf" stroke-width="3.2"/>
+      </svg>
+      Scatteredrain
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="site-nav">
+      <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path class="menu-open" d="M3 6h18M3 12h18M3 18h18"/>
+        <path class="menu-close" d="M5 5l14 14M19 5 5 19"/>
+      </svg>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      {% if page.url == '/' %}
+        {% assign current_section = '/#about-me' %}
+      {% else %}
+        {% assign current_section = '/#publications' %}
+      {% endif %}
+      {% for link in site.data.navigation.main %}
+        <a href="{{ link.url | relative_url }}"{% if link.url == current_section %} aria-current="location"{% endif %}>{{ link.title }}</a>
+      {% endfor %}
+    </nav>
   </div>
-</div>
+</header>

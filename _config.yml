@@ -6,6 +6,8 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
+url                      : "https://scatteredrain.github.io"
+baseurl                  : ""
 title                    : "Zhenyu Yi | Academic Homepage"
 description              : "M.S. student at Shanghai Jiao Tong University."
 repository               : "Scatteredrain/scatteredrain.github.io"
