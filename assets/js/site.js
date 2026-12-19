@@ -80,3 +80,32 @@ if (copyButton) {
     resetCopy = setTimeout(() => { copyButton.textContent = 'Copy'; }, 2200);
   });
 }
+
+const filters = document.querySelector('.paper-filters');
+if (filters) {
+  const groups = document.querySelectorAll('.paper-group');
+  const buttons = filters.querySelectorAll('button');
+  const filterPapers = filter => {
+    let count = 0;
+    for (const group of groups) {
+      let shown = 0;
+      for (const paper of group.querySelectorAll('.pi-card')) {
+        const match = filter === 'all' || filter === group.id ||
+          (filter === 'first' && paper.hasAttribute('data-first'));
+        paper.hidden = !match;
+        if (match) shown++;
+      }
+      group.hidden = !shown;
+      count += shown;
+    }
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+    }
+    document.getElementById('paper-count').textContent = count + (count === 1 ? ' paper' : ' papers');
+  };
+  for (const button of buttons) {
+    button.addEventListener('click', () => filterPapers(button.dataset.filter));
+  }
+  filterPapers('all');
+  filters.hidden = false;
+}

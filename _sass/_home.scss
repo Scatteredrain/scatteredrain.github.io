@@ -168,6 +168,17 @@
   .layers { color: #117e7a; background: #e2f6f2; }
   .network { color: #6f5aa7; background: #f1edfc; }
 }
+.related-papers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin-top: 0.2rem;
+  font-size: 0.975rem;
+  font-weight: 610;
+  a { padding-block: 0.14rem; }
+  span { margin-left: 0.12rem; }
+  a:hover { text-decoration: underline; }
+}
 .more-link, .news-toggle {
   display: inline-flex;
   gap: 0.45rem;
@@ -181,7 +192,7 @@
 .news-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 .no-js .news-toggle { display: none; }
 .news-list {
-  --news-gap: 1.8rem;
+  --news-gap: 2.05rem;
   line-height: 1.45;
   font-size: 1.075rem;
   li {
@@ -225,8 +236,8 @@
 
 @media screen {
   .js .news-list:not(.expanded) {
-    li:nth-child(n+5) { display: none; }
-    li:nth-child(4) {
+    li:nth-child(n+6) { display: none; }
+    li:nth-child(5) {
       margin-bottom: 0;
       &::after { display: none; }
     }

@@ -1,0 +1,24 @@
+{% assign paper = include.paper %}
+{% assign author = paper.authors | where: "name", site.author.name | first %}
+<article class="paper-box" id="paper-{{ paper.slug }}" aria-labelledby="title-{{ paper.slug }}" tabindex="-1">
+  <a class="paper-box-image" href="{{ paper.image | relative_url }}" aria-label="View full-size {{ paper.short_name | escape }} teaser">
+    <img src="{{ 'images/thumbs/' | append: paper.slug | append: '.webp' | relative_url }}" alt="{{ paper.short_name | escape }} teaser" loading="lazy" decoding="async">
+  </a>
+  <div class="paper-box-text">
+    <div class="paper-badge">
+      {{ paper.short_venue | default: paper.venue | escape }}
+      {% if paper.venue_note contains 'Oral' %}<span class="paper-badge-accent">{{ paper.venue_note | escape }}</span>{% endif %}
+      {% if author.note == 'first' or author.note == 'co-first' %}
+        <span class="paper-role">{{ author.note | capitalize }} author</span>
+      {% endif %}
+    </div>
+    <a class="paper-title" id="title-{{ paper.slug }}" href="{{ paper.url | default: paper.links.paper | relative_url | escape }}">{{ paper.title | escape }}</a>
+    {% include paper-byline.html authors=paper.authors %}
+    <p class="paper-summary">{{ paper.tldr | escape }}</p>
+    <div class="paper-links">
+      {% for link in paper.links %}
+        <a href="{{ link[1] }}" target="_blank" rel="noopener">{% case link[0] %}{% when 'arxiv' %}arXiv{% when 'huggingface' %}Hugging Face{% else %}{{ link[0] | capitalize }}{% endcase %}</a>
+      {% endfor %}
+    </div>
+  </div>
+</article>

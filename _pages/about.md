@@ -21,7 +21,7 @@ redirect_from:
   </div>
   <img class="portrait" src="{{ 'images/seaside.webp' | relative_url }}" alt="Illustration of Zhenyu Yi by the sea at sunset" width="1536" height="1024" fetchpriority="high">
   <div class="intro-copy">
-    <p>I’m a second-year M.S. student at <strong>Shanghai Jiao Tong University</strong>, advised by <a href="https://scholar.google.com/citations?user=YEYK0MoAAAAJ&amp;hl=zh-CN&amp;oi=ao">Lichi&nbsp;Zhang</a> and <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=m6ZNDewAAAAJ">Qian&nbsp;Wang</a>. My research focuses on <strong>medical AI</strong>, computer vision, and multimodal learning.</p>
+    <p>I’m a second-year M.S. student at <strong>Shanghai Jiao Tong University</strong>, advised by <a href="https://scholar.google.com/citations?user=YEYK0MoAAAAJ&amp;hl=zh-CN&amp;oi=ao">Lichi&nbsp;Zhang</a> and <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=m6ZNDewAAAAJ">Qian&nbsp;Wang</a>. I study how vision–language models learn from limited supervision and reason efficiently, with applications in <strong>medical AI</strong>.</p>
     <p>I was a research intern at <a href="https://damo.alibaba.com/research-areas?language=en">Alibaba DAMO Academy</a>. I worked with <a href="https://huster-hq.github.io/">Qiang&nbsp;Hu</a> during my B.S. at <strong>Huazhong University of Science and Technology</strong>.</p>
     <div class="contacts">
       <a class="contact-btn primary" href="mailto:{{ site.author.email }}">
@@ -66,6 +66,10 @@ redirect_from:
         <div>
           <h3>Visual Representation Learning</h3>
           <p>How can models learn features that transfer across tasks while preserving subtle details in medical images?</p>
+          <div class="related-papers">
+            <a href="#paper-endovlm">EndoVLM <span aria-hidden="true">↓</span></a>
+            <a href="#paper-sali">SALI <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
       </li>
       <li>
@@ -75,6 +79,10 @@ redirect_from:
         <div>
           <h3>Robust &amp; Data-Efficient Learning</h3>
           <p>What helps models generalize when examples are scarce or labels are noisy, incomplete, or indirect?</p>
+          <div class="related-papers">
+            <a href="#paper-phenomil">PhenoMIL <span aria-hidden="true">↓</span></a>
+            <a href="#paper-brain-adapter">Brain-Adapter <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
       </li>
       <li>
@@ -85,6 +93,9 @@ redirect_from:
         <div>
           <h3>Efficient Multimodal Reasoning</h3>
           <p>How can vision–language models retain the evidence needed to answer a question while using fewer visual tokens?</p>
+          <div class="related-papers">
+            <a href="#paper-carve">CARVE <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
       </li>
     </ul>
@@ -114,155 +125,18 @@ redirect_from:
 <section class="publications" id="publications" aria-labelledby="selected">
   <div class="section-heading">
     <h2 class="section-title" id="selected">Selected Publications</h2>
-    <a class="more-link" href="{{ '/papers/' | relative_url }}">First &amp; co-first author papers <span aria-hidden="true">→</span></a>
+    <a class="more-link" href="{{ '/papers/' | relative_url }}">Browse papers &amp; preprints <span aria-hidden="true">→</span></a>
   </div>
   <p class="author-note">* denotes equal contribution.</p>
 
-<article class="paper-box">
-  <a class="paper-box-image" href="images/phenomil.png" aria-label="View full-size PhenoMIL teaser">
-    <img src="images/thumbs/phenomil.webp" alt="PhenoMIL teaser" loading="lazy" decoding="async">
-  </a>
-  <div class="paper-box-text">
-    <div class="paper-badge">MedIA 2026</div>
-    <a class="paper-title" href="/papers/phenomil/">Learning from Limited Phenotype-Level Annotations for Promoting Multiple Instance Learning in Endoscopic Helicobacter pylori Infection Diagnosis</a>
-    <div class="paper-authors"><strong>Zhenyu Yi*</strong>, Jianwei Xu*, Yue Hu*, Liang Huang, Zhilin Zheng, Haifeng Jin, Panpan Ma, Tanzhou Chen, Jie Pan, Xiaoyun Ding, Fangfang Zhang, Jiang Liu, Xiaoteng Wang, Yingda Xia, Bin Lv, Ling Zhang.</div>
-    <p class="paper-summary">A phenotype-aware MIL framework for endoscopic <em>H. pylori</em> infection diagnosis with limited fine-grained annotations.</p>
-    <div class="paper-links">
-      <a href="https://www.sciencedirect.com/science/article/pii/S1361841526003361" target="_blank" rel="noopener">Paper</a>
-      <a href="https://github.com/Scatteredrain/PhenoMIL" target="_blank" rel="noopener">Code</a>
-    </div>
-  </div>
-</article>
-
-<article class="paper-box">
-  <a class="paper-box-image" href="images/carve.png" aria-label="View full-size CARVE teaser">
-    <img src="images/thumbs/carve.webp" alt="CARVE teaser" loading="lazy" decoding="async">
-  </a>
-  <div class="paper-box-text">
-    <div class="paper-badge">AAAI 2027</div>
-    <a class="paper-title" href="/papers/carve/">CARVE: Cross-Slice Anisotropic Reallocation of Visual Evidence for Efficient 3D Medical Volume Understanding</a>
-    <div class="paper-authors"><strong>Zhenyu Yi</strong>, Qiang Hu, Zhenhao Li, Jiaxuan Zhao, Yusong Sun, Lichi Zhang.</div>
-    <p class="paper-summary">A training-free token allocation framework for efficient 3D medical volume understanding with cross-slice evidence reallocation.</p>
-    <div class="paper-links">
-      <a href="https://arxiv.org/abs/2608.04515" target="_blank" rel="noopener">arXiv</a>
-    </div>
-  </div>
-</article>
-
-<article class="paper-box">
-  <a class="paper-box-image" href="images/endovlm.png" aria-label="View full-size EndoVLM teaser">
-    <img src="images/thumbs/endovlm.webp" alt="EndoVLM teaser" loading="lazy" decoding="async">
-  </a>
-  <div class="paper-box-text">
-    <div class="paper-badge">MICCAI 2026</div>
-    <a class="paper-title" href="/papers/endovlm/">EndoVLM: An Endoscopy Vision-Language Pre-training Model via Anatomy-Guided Sparsity and Progressive Alignment</a>
-    <div class="paper-authors"><strong>Zhenyu Yi*</strong>, Jianwei Xu*, Yue Hu, Zhongwei Qiu, Sijing Li, Liang Huang, Bin Lv, Ling Zhang, Yingda Xia.</div>
-    <p class="paper-summary">An endoscopy VLM pretraining framework with anatomy-guided sparsity and progressive alignment.</p>
-    <div class="paper-links">
-      <a href="https://link.springer.com/chapter/10.1007/978-3-032-38233-7_15" target="_blank" rel="noopener">Paper</a>
-      <a href="https://github.com/Scatteredrain/EndoVLM" target="_blank" rel="noopener">Code</a>
-      <a href="https://huggingface.co/Scatteredrain/EndoVLM" target="_blank" rel="noopener">Hugging Face</a>
-    </div>
-  </div>
-</article>
-
-<article class="paper-box">
-  <a class="paper-box-image" href="images/brain-adapter.png" aria-label="View full-size Brain-Adapter teaser">
-    <img src="images/thumbs/brain-adapter.webp" alt="Brain-Adapter teaser" loading="lazy" decoding="async">
-  </a>
-  <div class="paper-box-text">
-    <div class="paper-badge">MICCAI 2026</div>
-    <a class="paper-title" href="/papers/brain-adapter/">Brain-Adapter: A Dual-Stream Vision-Language MIL Framework for Comprehensive 3D CT Diagnosis of Acute Intracranial Pathologies</a>
-    <div class="paper-authors"><strong>Zhenyu Yi</strong>, Zhiyun Song, Yusong Sun, Zelin Liu, Manman Fei, Zhenhao Li, Jiaxuan Zhao, Xu Han, Lichi Zhang.</div>
-    <p class="paper-summary">A dual-stream vision-language MIL framework for 3D CT intracranial pathology diagnosis.</p>
-    <div class="paper-links">
-      <a href="https://link.springer.com/chapter/10.1007/978-3-032-38098-2_14" target="_blank" rel="noopener">Paper</a>
-      <a href="https://github.com/Scatteredrain/Brain-Adapter" target="_blank" rel="noopener">Code</a>
-    </div>
-  </div>
-</article>
-
-<article class="paper-box">
-  <a class="paper-box-image" href="images/cervithink.jpg" aria-label="View full-size CerviThink teaser">
-    <img src="images/thumbs/cervithink.webp" alt="CerviThink teaser" loading="lazy" decoding="async">
-  </a>
-  <div class="paper-box-text">
-    <div class="paper-badge">MICCAI 2026</div>
-    <a class="paper-title" href="https://link.springer.com/chapter/10.1007/978-3-032-38062-3_9">CerviThink: A Reinforced Visual Reasoning Framework for Cervical Cancer Cell Classification</a>
-    <div class="paper-authors">Manman Fei, Haotian Jiang, <strong>Zhenyu Yi</strong>, Qian Wang, Lichi Zhang.</div>
-    <p class="paper-summary">An RL-based visual reasoning framework for cervical cancer cell classification.</p>
-    <div class="paper-links">
-      <a href="https://link.springer.com/chapter/10.1007/978-3-032-38062-3_9" target="_blank" rel="noopener">Paper</a>
-    </div>
-  </div>
-</article>
-
-<article class="paper-box">
-  <a class="paper-box-image" href="images/samix.gif" aria-label="View full-size SAMIX teaser">
-    <img src="images/thumbs/samix.webp" alt="SAMIX teaser" loading="lazy" decoding="async">
-  </a>
-  <div class="paper-box-text">
-    <div class="paper-badge">CVPR 2026</div>
-    <a class="paper-title" href="https://openaccess.thecvf.com/content/CVPR2026/html/Hu_SAMIX_Reinforcing_SAM2_with_Semantic_Adapter_and_Reference_Selecting_Policy_CVPR_2026_paper.html" target="_blank" rel="noopener">SAMIX: Reinforcing SAM2 with Semantic Adapter and Reference Selecting Policy for Mix-Supervised Segmentation</a>
-    <div class="paper-authors">Qiang Hu, Jiajie Wei, <strong>Zhenyu Yi</strong>, Zhifen Yan, Yingjie Guo, Hongkuan Shi, Ge-Peng Ji, Qiang Li, and Zhiwei Wang.</div>
-    <p class="paper-summary">A mix-supervised segmentation framework with semantic adaptation and RL-based reference selection.</p>
-    <div class="paper-links">
-      <a href="https://github.com/Huster-Hq/SAMIX" target="_blank" rel="noopener">Code</a>
-      <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Hu_SAMIX_Reinforcing_SAM2_with_Semantic_Adapter_and_Reference_Selecting_Policy_CVPR_2026_paper.html" target="_blank" rel="noopener">Paper</a>
-    </div>
-  </div>
-</article>
-
-<article class="paper-box">
-  <a class="paper-box-image" href="images/emrl.png" aria-label="View full-size E-MRL teaser">
-    <img src="images/thumbs/emrl.webp" alt="E-MRL teaser" loading="lazy" decoding="async">
-  </a>
-  <div class="paper-box-text">
-    <div class="paper-badge">MICCAI 2026</div>
-    <a class="paper-title" href="https://link.springer.com/chapter/10.1007/978-3-032-38079-1_23">E-MRL: Cross-View Aligned Evidence-Driven Multimodal Reinforcement Learning for Reliable 3D Tumor Analysis</a>
-    <div class="paper-authors">Sijing Li, Zhongwei Qiu, Zhuoya Wang, Boxiang Yun, <strong>Zhenyu Yi</strong>, Jianwei Xu, Wenqiao Zhang, Yingda Xia, Ling Zhang.</div>
-    <p class="paper-summary">A cross-view evidence-driven multimodal RL framework for reliable 3D tumor analysis.</p>
-    <div class="paper-links">
-      <a href="https://link.springer.com/chapter/10.1007/978-3-032-38079-1_23" target="_blank" rel="noopener">Paper</a>
-    </div>
-  </div>
-</article>
-
-<article class="paper-box">
-  <a class="paper-box-image" href="images/monobox.png" aria-label="View full-size MonoBox teaser">
-    <img src="images/thumbs/monobox.webp" alt="MonoBox teaser" loading="lazy" decoding="async">
-  </a>
-  <div class="paper-box-text">
-    <div class="paper-badge">AAAI 2025</div>
-    <a class="paper-title" href="https://arxiv.org/pdf/2404.01188v4" target="_blank" rel="noopener">MonoBox: Tightness-free Box-supervised Polyp Segmentation using Monotonicity Constraint</a>
-    <div class="paper-authors">Qiang Hu, <strong>Zhenyu Yi</strong>, Ying Zhou, Fan Huang, Mei Liu, Qiang Li, Zhiwei Wang.</div>
-    <p class="paper-summary">A box-supervised polyp segmentation method with a tightness-free monotonicity constraint.</p>
-    <div class="paper-links">
-      <a href="https://github.com/Huster-Hq/MonoBox" target="_blank" rel="noopener">Code</a>
-      <a href="https://ojs.aaai.org/index.php/AAAI/article/view/32371" target="_blank" rel="noopener">Paper</a>
-    </div>
-  </div>
-</article>
-
-<article class="paper-box">
-  <a class="paper-box-image" href="images/sali.png" aria-label="View full-size SALI teaser">
-    <img src="images/thumbs/sali.webp" alt="SALI teaser" loading="lazy" decoding="async">
-  </a>
-  <div class="paper-box-text">
-    <div class="paper-badge">MICCAI 2024 <span class="paper-badge-accent">Oral (&lt;3%)</span></div>
-    <a class="paper-title" href="/papers/sali/">SALI: Short-Term Alignment and Long-Term Interaction Network for Colonoscopy Video Polyp Segmentation</a>
-    <div class="paper-authors">Qiang Hu*, <strong>Zhenyu Yi*</strong>, Ying Zhou, Fang Peng, Mei Liu, Qiang Li, Zhiwei Wang.</div>
-    <p class="paper-summary">A hybrid temporal interaction network for colonoscopy video polyp segmentation.</p>
-    <div class="paper-links">
-      <a href="https://github.com/Scatteredrain/SALI" target="_blank" rel="noopener">Code</a>
-      <a href="https://link.springer.com/chapter/10.1007/978-3-031-72089-5_50" target="_blank" rel="noopener">Paper</a>
-    </div>
-  </div>
-</article>
-
+  {% assign selected = site.papers | concat: site.data.bibliography.published | where_exp: "p", "p.rank" | sort: "rank" %}
+  {% for paper in selected %}
+    {% include featured-paper.html paper=paper %}
+  {% endfor %}
 </section>
 
-<!-- Preprints are temporarily hidden.
+{% comment %}
+Archived homepage drafts. Current preprints are listed separately in _data/bibliography.yml.
 <span class='anchor' id='preprints'></span>
 <h2 class="section-title">📄 Preprints</h2>
 
@@ -310,7 +184,7 @@ redirect_from:
     </ul>
   </div>
 </div>
--->
+{% endcomment %}
 
 <section id="honors" class="record">
   <h2 class="section-title">Honors &amp; Awards</h2>

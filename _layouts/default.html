@@ -14,6 +14,7 @@
     </main>
     <footer class="container site-footer">
       <span>&copy; {{ site.time | date: '%Y' }} {{ site.author.name }}</span>
+      <a class="footer-email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
     {% include scripts.html %}

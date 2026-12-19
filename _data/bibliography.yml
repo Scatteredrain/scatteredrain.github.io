@@ -1,0 +1,167 @@
+# Papers with a local detail page live in _papers. The homepage uses rank for its selection.
+published:
+  - slug: cervithink
+    short_name: CerviThink
+    rank: 5
+    venue: MICCAI 2026
+    title: "CerviThink: A Reinforced Visual Reasoning Framework for Cervical Cancer Cell Classification"
+    authors:
+      - name: Manman Fei
+      - name: Haotian Jiang
+      - name: Zhenyu Yi
+      - name: Qian Wang
+      - name: Lichi Zhang
+    image: images/cervithink.jpg
+    tldr: "CerviThink trains a vision–language model to examine both a cervical cell and its surroundings before classifying it."
+    links:
+      paper: https://link.springer.com/chapter/10.1007/978-3-032-38062-3_9
+      code: https://github.com/feimanman/CerviThink
+
+  - slug: samix
+    short_name: SAMIX
+    rank: 6
+    venue: CVPR 2026
+    title: "SAMIX: Reinforcing SAM2 with Semantic Adapter and Reference Selecting Policy for Mix-Supervised Segmentation"
+    authors:
+      - name: Qiang Hu
+      - name: Jiajie Wei
+      - name: Zhenyu Yi
+      - name: Zhifen Yan
+      - name: Yingjie Guo
+      - name: Hongkuan Shi
+      - name: Ge-Peng Ji
+      - name: Qiang Li
+      - name: Zhiwei Wang
+    image: images/samix.gif
+    tldr: "SAMIX adapts SAM2 to learn from a mix of annotation types and uses reinforcement learning to select reference images."
+    links:
+      paper: https://openaccess.thecvf.com/content/CVPR2026/html/Hu_SAMIX_Reinforcing_SAM2_with_Semantic_Adapter_and_Reference_Selecting_Policy_CVPR_2026_paper.html
+      code: https://github.com/Huster-Hq/SAMIX
+
+  - slug: emrl
+    short_name: E-MRL
+    rank: 7
+    venue: MICCAI 2026
+    title: "E-MRL: Cross-View Aligned Evidence-Driven Multimodal Reinforcement Learning for Reliable 3D Tumor Analysis"
+    authors:
+      - name: Sijing Li
+      - name: Zhongwei Qiu
+      - name: Zhuoya Wang
+      - name: Boxiang Yun
+      - name: Zhenyu Yi
+      - name: Jianwei Xu
+      - name: Wenqiao Zhang
+      - name: Yingda Xia
+      - name: Ling Zhang
+    image: images/emrl.png
+    tldr: "E-MRL trains a model to identify the CT slice that supports its findings about a tumor and check those findings against the slice."
+    links:
+      paper: https://link.springer.com/chapter/10.1007/978-3-032-38079-1_23
+
+  - slug: monobox
+    short_name: MonoBox
+    rank: 8
+    venue: AAAI 2025
+    title: "MonoBox: Tightness-free Box-supervised Polyp Segmentation using Monotonicity Constraint"
+    authors:
+      - name: Qiang Hu
+      - name: Zhenyu Yi
+      - name: Ying Zhou
+      - name: Fan Huang
+      - name: Mei Liu
+      - name: Qiang Li
+      - name: Zhiwei Wang
+    image: images/monobox.png
+    tldr: "MonoBox learns to segment polyps from bounding boxes even when the boxes fit loosely around the polyp."
+    links:
+      paper: https://ojs.aaai.org/index.php/AAAI/article/view/32371
+      arxiv: https://arxiv.org/pdf/2404.01188v4
+      code: https://github.com/Huster-Hq/MonoBox
+
+preprints:
+  - title: "TraceScope: Tracing Failures from Evidence to Decision in Upper-GI Endoscopy"
+    venue: arXiv · Dec 2026
+    links:
+      arxiv: https://arxiv.org/abs/2612.05242
+    authors:
+      - name: Zhenyu Yi
+        note: first
+      - name: Jianwei Xu
+      - name: Yue Hu
+      - name: Qiang Hu
+      - name: Sijing Li
+      - name: Juntao Jiang
+      - name: Zhongwei Qiu
+      - name: Liang Huang
+      - name: Jian Wu
+      - name: Haochao Ying
+      - name: Bin Lv
+      - name: Ling Zhang
+
+  - title: "EXACT: Executable Answer Contracts for Tool-Augmented Medical Visual Reasoning"
+    venue: arXiv · Nov 2026
+    links:
+      arxiv: https://arxiv.org/abs/2611.39450
+    authors:
+      - name: Zhenyu Yi
+        note: first
+      - name: Zhenhao Li
+      - name: Zelin Liu
+      - name: Jiaxuan Zhao
+      - name: Junqiao Wang
+      - name: Juntao Jiang
+      - name: Yusong Sun
+      - name: Lichi Zhang
+
+  - title: "FoMNet: Adaptive Kernels Meet Contextual Matching for Cross-Modal Homography Estimation"
+    venue: arXiv · Nov 2026
+    links:
+      arxiv: https://arxiv.org/abs/2611.34096
+    authors:
+      - name: Zhuoran Yang
+      - name: Zhenyu Yi
+      - name: Runmin Zhang
+      - name: Linshan Li
+      - name: Yiming Li
+      - name: Xiaokai Bai
+      - name: Xiaohan Zhang
+      - name: Hui-liang Shen
+      - name: Si-Yuan Cao
+
+  - title: "Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration"
+    venue: arXiv · Nov 2026
+    links:
+      arxiv: https://arxiv.org/abs/2611.32993
+    authors:
+      - name: Juntao Jiang
+        note: co-first
+      - name: Wenqi Zhong
+        note: co-first
+      - name: Guangyu Guo
+        note: co-first
+      - name: Dexia Chen
+      - name: Yilong Hu
+      - name: Yunhao Bai
+      - name: Zhenyu Yi
+      - name: Jianwei Xu
+      - name: Tony C. W. Mok
+      - name: Muxuan Gao
+      - name: Ling Zhang
+      - name: Yong Liu
+      - name: Jiangning Zhang
+      - name: Zhongwei Qiu
+
+  - title: "PPGL-Swarm: Integrated Multimodal Risk Stratification and Hereditary Syndrome Detection in Pheochromocytoma and Paraganglioma"
+    venue: arXiv · Mar 2026
+    links:
+      arxiv: https://arxiv.org/abs/2603.21700
+    authors:
+      - name: Zelin Liu
+      - name: Xiangfu Yu
+      - name: Jie Huang
+      - name: Ge Wang
+      - name: Yizhe Yuan
+      - name: Zhenyu Yi
+      - name: Jing Xie
+      - name: Haotian Jiang
+      - name: Lichi Zhang
