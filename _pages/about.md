@@ -135,6 +135,21 @@ redirect_from:
 </article>
 
 <article class="paper-box">
+  <a class="paper-box-image" href="images/carve.png" aria-label="View full-size CARVE teaser">
+    <img src="images/thumbs/carve.webp" alt="CARVE teaser" loading="lazy" decoding="async">
+  </a>
+  <div class="paper-box-text">
+    <div class="paper-badge">AAAI 2027</div>
+    <a class="paper-title" href="/papers/carve/">CARVE: Cross-Slice Anisotropic Reallocation of Visual Evidence for Efficient 3D Medical Volume Understanding</a>
+    <div class="paper-authors"><strong>Zhenyu Yi</strong>, Qiang Hu, Zhenhao Li, Jiaxuan Zhao, Yusong Sun, Lichi Zhang.</div>
+    <p class="paper-summary">A training-free token allocation framework for efficient 3D medical volume understanding with cross-slice evidence reallocation.</p>
+    <div class="paper-links">
+      <a href="https://arxiv.org/abs/2608.04515" target="_blank" rel="noopener">arXiv</a>
+    </div>
+  </div>
+</article>
+
+<article class="paper-box">
   <a class="paper-box-image" href="images/endovlm.png" aria-label="View full-size EndoVLM teaser">
     <img src="images/thumbs/endovlm.webp" alt="EndoVLM teaser" loading="lazy" decoding="async">
   </a>
@@ -163,21 +178,6 @@ redirect_from:
     <div class="paper-links">
       <a href="https://link.springer.com/chapter/10.1007/978-3-032-38098-2_14" target="_blank" rel="noopener">Paper</a>
       <a href="https://github.com/Scatteredrain/Brain-Adapter" target="_blank" rel="noopener">Code</a>
-    </div>
-  </div>
-</article>
-
-<article class="paper-box">
-  <a class="paper-box-image" href="images/carve.png" aria-label="View full-size CARVE teaser">
-    <img src="images/thumbs/carve.webp" alt="CARVE teaser" loading="lazy" decoding="async">
-  </a>
-  <div class="paper-box-text">
-    <div class="paper-badge">AAAI 2027</div>
-    <a class="paper-title" href="/papers/carve/">CARVE: Cross-Slice Anisotropic Reallocation of Visual Evidence for Efficient 3D Medical Volume Understanding</a>
-    <div class="paper-authors"><strong>Zhenyu Yi</strong>, Qiang Hu, Zhenhao Li, Jiaxuan Zhao, Yusong Sun, Lichi Zhang.</div>
-    <p class="paper-summary">A training-free token allocation framework for efficient 3D medical volume understanding with cross-slice evidence reallocation.</p>
-    <div class="paper-links">
-      <a href="https://arxiv.org/abs/2608.04515" target="_blank" rel="noopener">arXiv</a>
     </div>
   </div>
 </article>
