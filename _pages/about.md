@@ -99,8 +99,7 @@ redirect_from:
       </button>
     </div>
     <ul class="news-list" id="news-list">
-      <li><time datetime="2026-12">Dec 2026</time><div>Our paper <a href="https://openreview.net/forum?id=n3DF5lNthB" title="Distilling Reasoning Chain and Chain-Local Experiences for Few-Shot Multimodal In-Context Learning">Distill-ICL</a> was accepted at <strong>ICLR&nbsp;2027</strong>.</div></li>
-      <li><time datetime="2026-12">Dec 2026</time><div>Our preprint <a href="https://arxiv.org/html/2612.18150v2" title="Cross-modal Heterogeneous Privileged Policy Optimization for Medical Image Understanding">HiPPO</a> is now on arXiv.</div></li>
+      <li><time datetime="2026-12">Dec 2026</time><div><a href="https://openreview.net/forum?id=n3DF5lNthB" title="Distilling Reasoning Chain and Chain-Local Experiences for Few-Shot Multimodal In-Context Learning">Distill-ICL</a> and <a href="https://arxiv.org/html/2612.18150v2" title="Cross-modal Heterogeneous Privileged Policy Optimization for Medical Image Understanding">HiPPO</a> were accepted at <strong>ICLR&nbsp;2027</strong>.</div></li>
       <li><time datetime="2026-12">Dec 2026</time><div>Our paper <a href="/papers/carve/">CARVE</a> was accepted at <strong>AAAI&nbsp;2027</strong>.</div></li>
       <li><time datetime="2026-08">Aug 2026</time><div><a href="/papers/phenomil/">PhenoMIL</a> was accepted by <strong>Medical Image Analysis&nbsp;(MedIA)</strong>.</div></li>
       <li><time datetime="2026-06">Jun 2026</time><div><a href="/papers/endovlm/">EndoVLM</a> and <a href="/papers/brain-adapter/">Brain-Adapter</a> were accepted at <strong class="venue">MICCAI 2026</strong>.</div></li>
