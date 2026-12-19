@@ -64,8 +64,8 @@ redirect_from:
           <path d="M5 16q11-15 22 0-11 15-22 0Z"/><circle cx="16" cy="16" r="3.6"/>
         </svg>
         <div>
-          <h3>Medical Computer Vision</h3>
-          <p>Analyzing endoscopic images and videos, and using brain imaging to support diagnosis.</p>
+          <h3>Visual Representation Learning</h3>
+          <p>How can models learn features that transfer across tasks while preserving subtle details in medical images?</p>
         </div>
       </li>
       <li>
@@ -73,8 +73,8 @@ redirect_from:
           <path d="m3 10 13-7 13 7-13 7-13-7Zm0 6 13 7 13-7M3 22l13 7 13-7"/>
         </svg>
         <div>
-          <h3>Learning with Limited Annotations</h3>
-          <p>Learning from noisy labels and developing semi-supervised and weakly supervised methods for clinical data.</p>
+          <h3>Robust &amp; Data-Efficient Learning</h3>
+          <p>What helps models generalize when examples are scarce or labels are noisy, incomplete, or indirect?</p>
         </div>
       </li>
       <li>
@@ -83,8 +83,8 @@ redirect_from:
           <circle cx="16" cy="6" r="3.5"/><circle cx="16" cy="16" r="3"/><circle cx="7" cy="24" r="3.5"/><circle cx="25" cy="24" r="3.5"/>
         </svg>
         <div>
-          <h3>Multimodal Learning &amp; Efficient MLLMs</h3>
-          <p>Aligning vision and language during pretraining and making multimodal models more efficient for clinical reasoning.</p>
+          <h3>Efficient Multimodal Reasoning</h3>
+          <p>How can vision–language models retain the evidence needed to answer a question while using fewer visual tokens?</p>
         </div>
       </li>
     </ul>
