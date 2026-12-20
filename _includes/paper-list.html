@@ -6,7 +6,7 @@
     <a class="pi-card" href="{{ target | relative_url | escape }}"{% if author.note == 'first' or author.note == 'co-first' %} data-first{% endif %}>
       <div class="paper-badge">
         {{ p.short_venue | default: p.venue | escape }}
-        {% if author.note %}<span class="paper-role">{{ author.note | capitalize }} author</span>{% endif %}
+        {% if author.note == 'co-first' or author.note == 'corresponding' %}<span class="paper-role">{{ author.note | capitalize }} author</span>{% endif %}
       </div>
       <div>
         <h3 class="pi-title">

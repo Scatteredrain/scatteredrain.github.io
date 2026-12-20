@@ -12,7 +12,6 @@ authors:
   - name: "Jiaxuan Zhao"
   - name: "Yusong Sun"
   - name: "Lichi Zhang"
-author_note: "* denotes first author"
 image: "images/carve.png"
 tldr: "CARVE reallocates tokens across slices without retraining. With roughly 80% fewer visual tokens, Hulu-Med-7B retained 98.1% of its full-token performance across three visual question answering benchmarks."
 abstract: >-

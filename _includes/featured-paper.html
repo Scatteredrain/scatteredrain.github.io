@@ -16,7 +16,7 @@
     <div class="paper-badge">
       {{ paper.short_venue | default: paper.venue | escape }}
       {% if paper.venue_note contains 'Oral' %}<span class="paper-badge-accent">{{ paper.venue_note | escape }}</span>{% endif %}
-      {% if author.note == 'first' or author.note == 'co-first' %}
+      {% if author.note == 'co-first' %}
         <span class="paper-role">{{ author.note | capitalize }} author</span>
       {% endif %}
     </div>
