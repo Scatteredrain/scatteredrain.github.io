@@ -4,4 +4,4 @@
 <script>document.documentElement.className = 'js';</script>
 <link rel="preload" href="{{ 'assets/fonts/source-sans-3.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ 'assets/fonts/source-serif-4.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ 'assets/css/main.css' | relative_url }}">
+<link rel="stylesheet" href="{{ 'assets/css/main.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
