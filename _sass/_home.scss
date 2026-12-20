@@ -167,6 +167,7 @@
   .vision { color: #286ab9; background: #e7f1ff; }
   .layers { color: #117e7a; background: #e2f6f2; }
   .network { color: #6f5aa7; background: #f1edfc; }
+  .evidence { color: #98601f; background: #fff3de; }
 }
 .related-papers {
   display: flex;
@@ -191,12 +192,15 @@
 }
 .news-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 .no-js .news-toggle { display: none; }
+#news, .news-list { display: flex; flex-direction: column; }
 .news-list {
-  --news-gap: 2.05rem;
+  --news-gap: 1.65rem;
+  flex: 1;
   line-height: 1.45;
   font-size: 1.075rem;
   li {
     display: grid;
+    align-content: start;
     grid-template-columns: 5.35rem 1fr;
     padding-left: 1.65rem;
     position: relative;
@@ -215,6 +219,7 @@
       box-shadow: 0 0 0 5px #e5f0ff;
     }
     &:not(:last-child) {
+      flex: auto;
       margin-bottom: var(--news-gap);
       &::after {
         content: "";
@@ -236,8 +241,9 @@
 
 @media screen {
   .js .news-list:not(.expanded) {
-    li:nth-child(n+6) { display: none; }
-    li:nth-child(5) {
+    li:nth-child(n+7) { display: none; }
+    li:nth-child(6) {
+      flex: none;
       margin-bottom: 0;
       &::after { display: none; }
     }
@@ -252,10 +258,17 @@
 }
 .record {
   ul { margin-top: 1.5rem; }
-  li { display: grid; grid-template-columns: 9.5rem auto; gap: 0.9rem; }
+  li { display: grid; grid-template-columns: var(--label-width, 10.25rem) minmax(0, 1fr); gap: 0.9rem; }
   li + li { margin-top: 0.85rem; }
   time, span { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 1.025rem; }
   em { font-style: normal; color: var(--muted); }
+}
+.record-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  #honors { --label-width: 6.3rem; }
+  #service { --label-width: clamp(9rem, 17.5vw, 14rem); }
 }
 
 @media (max-width: 1100px) {
@@ -311,6 +324,7 @@
     h3 { font-size: 1.09rem; }
   }
   .record, .publications { padding-top: 2rem; margin-top: 2.2rem; }
+  .record-pair { grid-template-columns: 1fr; gap: 2.4rem; }
   .record li { grid-template-columns: 1fr; gap: 0.1rem; }
   .publications .section-heading { display: block; }
   .more-link { margin-top: 0.25rem; }

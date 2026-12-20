@@ -21,8 +21,8 @@ redirect_from:
   </div>
   <img class="portrait" src="{{ 'images/seaside.webp' | relative_url }}" alt="Illustration of Zhenyu Yi by the sea at sunset" width="1536" height="1024" fetchpriority="high">
   <div class="intro-copy">
-    <p>I’m a second-year M.S. student at <strong>Shanghai Jiao Tong University</strong>, advised by <a href="https://scholar.google.com/citations?user=YEYK0MoAAAAJ&amp;hl=zh-CN&amp;oi=ao">Lichi&nbsp;Zhang</a> and <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=m6ZNDewAAAAJ">Qian&nbsp;Wang</a>. I study how vision–language models learn from limited supervision and reason efficiently, with applications in <strong>medical AI</strong>.</p>
-    <p>I was a research intern at <a href="https://damo.alibaba.com/research-areas?language=en">Alibaba DAMO Academy</a>. I worked with <a href="https://huster-hq.github.io/">Qiang&nbsp;Hu</a> during my B.S. at <strong>Huazhong University of Science and Technology</strong>.</p>
+    <p>I’m a second-year M.S. student in Biomedical Engineering at <strong>Shanghai Jiao Tong University</strong>, advised by <a href="https://scholar.google.com/citations?user=YEYK0MoAAAAJ&amp;hl=zh-CN&amp;oi=ao">Lichi&nbsp;Zhang</a> and <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=m6ZNDewAAAAJ">Qian&nbsp;Wang</a>. I study how <strong>vision–language models</strong> learn from medical images and reports, and how to verify the evidence behind their answers.</p>
+    <p>As a research intern at <a href="https://damo.alibaba.com/research-areas?language=en">Alibaba DAMO Academy</a>, I’ve trained and evaluated foundation models for endoscopy with Ling&nbsp;Zhang. During my B.S. at <strong>Huazhong University of Science and Technology</strong> (HUST), I worked with <a href="https://huster-hq.github.io/">Qiang&nbsp;Hu</a> on polyp segmentation.</p>
     <div class="contacts">
       <a class="contact-btn primary" href="mailto:{{ site.author.email }}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
@@ -49,7 +49,7 @@ redirect_from:
   </svg>
   <div>
     <h2>I’m looking for <strong>PhD opportunities</strong> starting in <strong>Fall 2028</strong>.</h2>
-    <p>I’m interested in multimodal learning, LLM evaluation, medical diagnosis, and representation learning.</p>
+    <p>I’m interested in multimodal learning, efficient inference, and the evaluation of medical AI.</p>
   </div>
   <a href="mailto:{{ site.author.email }}">Get in touch <span aria-hidden="true">↗</span></a>
 </aside>
@@ -65,7 +65,7 @@ redirect_from:
         </svg>
         <div>
           <h3>Visual Representation Learning</h3>
-          <p>How can models learn features that transfer across tasks while preserving subtle details in medical images?</p>
+          <p>How can models learn features that transfer across tasks without losing subtle details in images and video?</p>
           <div class="related-papers">
             <a href="#paper-endovlm">EndoVLM <span aria-hidden="true">↓</span></a>
             <a href="#paper-sali">SALI <span aria-hidden="true">↓</span></a>
@@ -91,10 +91,26 @@ redirect_from:
           <circle cx="16" cy="6" r="3.5"/><circle cx="16" cy="16" r="3"/><circle cx="7" cy="24" r="3.5"/><circle cx="25" cy="24" r="3.5"/>
         </svg>
         <div>
-          <h3>Efficient Multimodal Reasoning</h3>
-          <p>How can vision–language models retain the evidence needed to answer a question while using fewer visual tokens?</p>
+          <h3>Efficient Multimodal Inference</h3>
+          <p>How can a model decide which details to preserve when compressing a long video or a 3D scan?</p>
           <div class="related-papers">
             <a href="#paper-carve">CARVE <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <svg class="evidence" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="14" cy="14" r="10"/><path d="m21 21 7 7M9.5 14l3.2 3.2 6-6.2"/>
+        </svg>
+        <div>
+          <h3>Evidence-Grounded Reasoning</h3>
+          <p>When a model gets an answer wrong, did it miss a visual clue or draw the wrong conclusion from it?</p>
+          <div class="related-papers">
+            {% for paper in site.data.bibliography.preprints %}
+              {% if paper.topic == 'evidence' %}
+                <a href="{{ paper.links.arxiv | escape }}">{{ paper.short_name }} <span aria-hidden="true">↗</span></a>
+              {% endif %}
+            {% endfor %}
           </div>
         </div>
       </li>
@@ -186,22 +202,28 @@ Archived homepage drafts. Current preprints are listed separately in _data/bibli
 </div>
 {% endcomment %}
 
-<section id="honors" class="record">
-  <h2 class="section-title">Honors &amp; Awards</h2>
-  <ul>
-    <li><time datetime="2025-06">Jun 2025</time><div>Outstanding Graduate, <em>Huazhong University of Science and Technology</em></div></li>
-    <li><time datetime="2025-05">May 2025</time><div>Future Technology Taihu Scholarship</div></li>
-    <li><time datetime="2024-10">Oct 2024</time><div>First Class Scholarship, <em>Huazhong University of Science and Technology</em></div></li>
-    <li><time datetime="2024-05">May 2024</time><div>Future Technology Taihu Scholarship</div></li>
-    <li><time datetime="2023-10">Oct 2023</time><div>First Class Scholarship, <em>Huazhong University of Science and Technology</em></div></li>
-    <li><time datetime="2022-10">Oct 2022</time><div>First Class Scholarship, <em>Huazhong University of Science and Technology</em></div></li>
-  </ul>
-</section>
+<div class="record record-pair">
+  <section id="honors">
+    <h2 class="section-title">Honors &amp; Awards</h2>
+    <ul>
+      <li><time datetime="2025-06">2025</time><div>Outstanding Graduate, <em>HUST</em></div></li>
+      <li><span>2024, 2025</span><div>Future Technology Taihu Scholarship</div></li>
+      <li><span>2022–2024</span><div>First Class Scholarship, <em>HUST</em></div></li>
+    </ul>
+  </section>
+  <section id="service">
+    <h2 class="section-title">Academic Service</h2>
+    <ul>
+      <li><span>Reviewer</span><div>ICLR, CVPR, WWW, MICCAI</div></li>
+      <li><span>Technical Program Committee</span><div>ISBI</div></li>
+    </ul>
+  </section>
+</div>
 
 <section id="education" class="record">
   <h2 class="section-title">Education</h2>
   <ul>
-    <li><span>2025 – Present</span><div>M.S. Student, <em>Shanghai Jiao Tong University</em></div></li>
-    <li><span>2021 – 2025</span><div>B.S. Student, <em>Huazhong University of Science and Technology</em></div></li>
+    <li><span>Sep 2025 – Present</span><div><strong>M.S. in Biomedical Engineering</strong>, Shanghai Jiao Tong University <em>(expected Mar 2028)</em></div></li>
+    <li><span>Sep 2021 – Jun 2025</span><div><strong>B.S. in Biomedical Engineering</strong>, Huazhong University of Science and Technology</div></li>
   </ul>
 </section>

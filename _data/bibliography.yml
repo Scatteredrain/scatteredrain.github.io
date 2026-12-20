@@ -80,6 +80,8 @@ published:
 
 preprints:
   - title: "TraceScope: Tracing Failures from Evidence to Decision in Upper-GI Endoscopy"
+    short_name: TraceScope
+    topic: evidence
     venue: arXiv · Dec 2026
     links:
       arxiv: https://arxiv.org/abs/2612.05242
@@ -99,6 +101,8 @@ preprints:
       - name: Ling Zhang
 
   - title: "EXACT: Executable Answer Contracts for Tool-Augmented Medical Visual Reasoning"
+    short_name: EXACT
+    topic: evidence
     venue: arXiv · Nov 2026
     links:
       arxiv: https://arxiv.org/abs/2611.39450
