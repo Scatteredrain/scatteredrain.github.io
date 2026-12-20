@@ -1,8 +1,16 @@
 {% assign paper = include.paper %}
 {% assign author = paper.authors | where: "name", site.author.name | first %}
+{% assign thumbnail = 'images/thumbs/' | append: paper.slug | append: '.webp' %}
 <article class="paper-box" id="paper-{{ paper.slug }}" aria-labelledby="title-{{ paper.slug }}" tabindex="-1">
   <a class="paper-box-image" href="{{ paper.image | relative_url }}" aria-label="View full-size {{ paper.short_name | escape }} teaser">
-    <img src="{{ 'images/thumbs/' | append: paper.slug | append: '.webp' | relative_url }}" alt="{{ paper.short_name | escape }} teaser" loading="lazy" decoding="async">
+    {% if paper.animated %}
+      <picture>
+        <source srcset="{{ thumbnail | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" media="(prefers-reduced-motion: reduce)">
+        <img src="{{ paper.image | relative_url }}" alt="{{ paper.short_name | escape }} teaser" loading="lazy" decoding="async">
+      </picture>
+    {% else %}
+      <img src="{{ thumbnail | relative_url }}" alt="{{ paper.short_name | escape }} teaser" loading="lazy" decoding="async">
+    {% endif %}
   </a>
   <div class="paper-box-text">
     <div class="paper-badge">
