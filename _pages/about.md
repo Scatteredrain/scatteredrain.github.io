@@ -21,8 +21,8 @@ redirect_from:
   </div>
   <img class="portrait" src="{{ 'images/seaside.webp' | relative_url }}" alt="Illustration of Zhenyu Yi by the sea at sunset" width="1536" height="1024" fetchpriority="high">
   <div class="intro-copy">
-    <p>I’m a second-year M.S. student in Biomedical Engineering at <strong>Shanghai Jiao Tong University</strong>, advised by <a href="https://scholar.google.com/citations?user=YEYK0MoAAAAJ&amp;hl=zh-CN&amp;oi=ao">Lichi&nbsp;Zhang</a> and <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=m6ZNDewAAAAJ">Qian&nbsp;Wang</a>. I study how <strong>vision–language models</strong> learn from medical images and reports, and how to verify the evidence behind their answers.</p>
-    <p>As a research intern at <a href="https://damo.alibaba.com/research-areas?language=en">Alibaba DAMO Academy</a>, I’ve trained and evaluated foundation models for endoscopy with Ling&nbsp;Zhang. During my B.S. at <strong>Huazhong University of Science and Technology</strong> (HUST), I worked with <a href="https://huster-hq.github.io/">Qiang&nbsp;Hu</a> on polyp segmentation.</p>
+    <p>I’m a second-year M.S. student at <strong>Shanghai Jiao Tong University</strong>, advised by <a href="https://scholar.google.com/citations?user=YEYK0MoAAAAJ&amp;hl=zh-CN&amp;oi=ao">Lichi&nbsp;Zhang</a> and <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=m6ZNDewAAAAJ">Qian&nbsp;Wang</a>. My research focuses on <strong>medical AI</strong>, computer vision, and multimodal learning.</p>
+    <p>I was a research intern at <a href="https://damo.alibaba.com/research-areas?language=en">Alibaba DAMO Academy</a>. I worked with <a href="https://huster-hq.github.io/">Qiang&nbsp;Hu</a> during my B.S. at <strong>Huazhong University of Science and Technology</strong>.</p>
     <div class="contacts">
       <a class="contact-btn primary" href="mailto:{{ site.author.email }}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>

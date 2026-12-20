@@ -1,11 +1,14 @@
 <section aria-labelledby="news-heading" id="news">
   <h2 class="section-title" id="news-heading">News</h2>
-  <ul class="news-list" id="news-list" tabindex="0" aria-labelledby="news-heading">
-    {% for item in site.data.news %}
-      <li>
-        <time datetime="{{ item.month }}">{{ item.month | append: '-01' | date: '%b %Y' }}</time>
-        <div>{{ item.text }}</div>
-      </li>
-    {% endfor %}
-  </ul>
+  <div class="news-window">
+    <ul class="news-list" id="news-list" tabindex="0" aria-labelledby="news-heading">
+      {% for item in site.data.news %}
+        <li>
+          <time datetime="{{ item.month }}">{{ item.month | append: '-01' | date: '%b %Y' }}</time>
+          <div>{{ item.text }}</div>
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="news-scrollbar" aria-hidden="true"><span class="news-thumb"></span></div>
+  </div>
 </section>

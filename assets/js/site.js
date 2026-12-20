@@ -25,6 +25,48 @@
     }
   }
 
+  const news = document.getElementById('news-list');
+  const track = document.querySelector('.news-scrollbar');
+  if (news && track && 'ResizeObserver' in window && 'PointerEvent' in window) {
+    const thumb = track.querySelector('.news-thumb');
+    let range = 0;
+    let scale = 0;
+    let grabOffset = 0;
+
+    const positionThumb = () => {
+      // Touch overscroll can move scrollTop beyond either end in Safari.
+      const top = Math.max(0, Math.min(news.scrollTop, range));
+      thumb.style.transform = 'translateY(' + top * scale + 'px)';
+    };
+    const sizeThumb = () => {
+      const height = news.clientHeight;
+      range = news.scrollHeight - height;
+      news.parentElement.classList.toggle('has-scrollbar', range > 0);
+      if (range <= 0) return;
+      const length = Math.max(32, height * height / news.scrollHeight);
+      thumb.style.height = length + 'px';
+      scale = (height - length) / range;
+      positionThumb();
+    };
+    new ResizeObserver(sizeThumb).observe(news);
+    document.fonts.ready.then(sizeThumb);
+    news.addEventListener('scroll', positionThumb, {passive: true});
+
+    const drag = event => {
+      if (!track.hasPointerCapture(event.pointerId) || !scale) return;
+      news.scrollTop = (event.clientY - track.getBoundingClientRect().top - grabOffset) / scale;
+    };
+    track.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      const rect = thumb.getBoundingClientRect();
+      grabOffset = event.clientY >= rect.top && event.clientY <= rect.bottom
+        ? event.clientY - rect.top : rect.height / 2;
+      track.setPointerCapture(event.pointerId);
+      drag(event);
+    });
+    track.addEventListener('pointermove', drag);
+  }
+
   // Leave hash navigation to the browser. Short final sections can share a scroll position.
   const links = [...nav.querySelectorAll('a')];
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
