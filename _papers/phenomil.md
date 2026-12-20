@@ -1,7 +1,7 @@
 ---
 title: "Learning from Limited Phenotype-Level Annotations for Promoting Multiple Instance Learning in Endoscopic Helicobacter pylori Infection Diagnosis"
 short_name: PhenoMIL
-rank: 3
+rank: 2
 venue: "Medical Image Analysis (MedIA)"
 venue_note: "2026"
 short_venue: "MedIA 2026"

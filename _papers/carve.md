@@ -1,7 +1,7 @@
 ---
 title: "CARVE: Cross-Slice Anisotropic Reallocation of Visual Evidence for Efficient 3D Medical Volume Understanding"
 short_name: CARVE
-rank: 2
+rank: 1
 venue: "AAAI 2027"
 venue_note: "Accepted"
 authors:

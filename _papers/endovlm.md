@@ -1,7 +1,7 @@
 ---
 title: "EndoVLM: An Endoscopy Vision-Language Pre-training Model via Anatomy-Guided Sparsity and Progressive Alignment"
 short_name: EndoVLM
-rank: 5
+rank: 4
 venue: "MICCAI 2026"
 authors:
   - name: "Zhenyu Yi"
