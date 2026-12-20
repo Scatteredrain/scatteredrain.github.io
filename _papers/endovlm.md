@@ -25,9 +25,6 @@ links:
   arxiv: "https://arxiv.org/abs/2608.04472"
   code: "https://github.com/Scatteredrain/EndoVLM"
   huggingface: "https://huggingface.co/Scatteredrain/EndoVLM"
-followup:
-  name: GI-VLP
-  url: "https://github.com/Scatteredrain/GI-VLP"
 bibtex: |
   @inproceedings{yi2026endovlm,
     title     = {EndoVLM: An Endoscopy Vision-Language Pre-training Model via Anatomy-Guided Sparsity and Progressive Alignment},
