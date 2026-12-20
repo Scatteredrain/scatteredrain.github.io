@@ -27,6 +27,9 @@
       {% for link in paper.links %}
         <a href="{{ link[1] }}" target="_blank" rel="noopener">{% case link[0] %}{% when 'arxiv' %}arXiv{% when 'huggingface' %}Hugging Face{% else %}{{ link[0] | capitalize }}{% endcase %}</a>
       {% endfor %}
+      {% if paper.followup %}
+        <a href="{{ paper.followup.url | escape }}" target="_blank" rel="noopener">{{ paper.followup.name | escape }} (Follow-up)</a>
+      {% endif %}
     </div>
   </div>
 </article>
