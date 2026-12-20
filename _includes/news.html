@@ -1,31 +1,11 @@
-{% assign per_page = 4 %}
-{% assign page_count = site.data.news.size | plus: per_page | minus: 1 | divided_by: per_page %}
 <section aria-labelledby="news-heading" id="news">
-  <div class="section-heading">
-    <h2 class="section-title" id="news-heading">News</h2>
-    {% if page_count > 1 %}
-      <div class="news-controls" role="group" aria-label="News pages">
-        <button class="news-prev" type="button" aria-label="Previous news page" aria-controls="news-list" aria-disabled="true">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg>
-        </button>
-        <span class="news-page" role="status" aria-atomic="true">1 / {{ page_count }}</span>
-        <button class="news-next" type="button" aria-label="Next news page" aria-controls="news-list" aria-disabled="false">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
-        </button>
-      </div>
-    {% endif %}
-  </div>
-  <div class="news-deck" id="news-list">
-    {% for number in (1..page_count) %}
-      {% assign start = forloop.index0 | times: per_page %}
-      <ul class="news-list{% if forloop.first %} is-current{% endif %}" aria-label="News page {{ number }} of {{ page_count }}">
-        {% for item in site.data.news limit: per_page offset: start %}
-          <li>
-            <time datetime="{{ item.month }}">{{ item.month | append: '-01' | date: '%b %Y' }}</time>
-            <div>{{ item.text }}</div>
-          </li>
-        {% endfor %}
-      </ul>
+  <h2 class="section-title" id="news-heading">News</h2>
+  <ul class="news-list" id="news-list" tabindex="0" aria-labelledby="news-heading">
+    {% for item in site.data.news %}
+      <li>
+        <time datetime="{{ item.month }}">{{ item.month | append: '-01' | date: '%b %Y' }}</time>
+        <div>{{ item.text }}</div>
+      </li>
     {% endfor %}
-  </div>
+  </ul>
 </section>

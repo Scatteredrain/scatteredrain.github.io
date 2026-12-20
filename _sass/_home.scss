@@ -144,7 +144,7 @@
   justify-content: space-between;
   gap: 1rem;
 }
-.interests, .news-deck { margin-top: 1.65rem; }
+.interests, .news-list { margin-top: 1.65rem; }
 .interests {
   display: grid;
   gap: 1.35rem;
@@ -190,46 +190,31 @@
   padding-block: 0.35rem;
   text-underline-offset: 0.2em;
 }
-// The pages share a grid cell so the tallest one sets the height, even on mobile.
-#news { display: flex; flex-direction: column; min-width: 0; }
-.news-controls {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  button {
-    width: 2.35rem;
-    height: 2.35rem;
-    display: grid;
-    place-items: center;
-    border: 1px solid #c9d9eb;
-    border-radius: 50%;
-    color: var(--link);
-    background: var(--sky);
-    &[aria-disabled="true"] { cursor: default; border-color: var(--rule); background: white; color: #92a3b8; }
-  }
-  svg {
-    width: 1.25rem;
-    height: 1.25rem;
-    pointer-events: none;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+#news { min-width: 0; }
+@media screen {
+  #news { display: flex; flex-direction: column; }
+  .news-list {
+    height: 22rem;
+    overflow-y: auto;
+    scroll-padding-block: 1.5rem;
+    padding: 0.15rem 1rem 0.5rem 0.125rem;
+    scrollbar-color: #98b7d9 #f3f7fc;
+    scrollbar-width: thin;
+    // Each white cover moves with the list, hiding the shadow at that end.
+    background:
+      linear-gradient(white 35%, rgba(255,255,255,0)) top / 100% 2.5rem local,
+      linear-gradient(rgba(255,255,255,0), white 65%) bottom / 100% 2.5rem local,
+      linear-gradient(rgba(39,87,141,0.08), rgba(39,87,141,0)) top / 100% 0.85rem,
+      linear-gradient(rgba(39,87,141,0), rgba(39,87,141,0.08)) bottom / 100% 0.85rem;
+    background-repeat: no-repeat;
   }
 }
-.news-page {
-  color: var(--muted);
-  font-size: 1rem;
-  font-weight: 560;
-  font-variant-numeric: tabular-nums;
+@media screen and (min-width: 761px) {
+  // Let Research Interests set the row height, independently of the number of updates.
+  .news-list { flex: 1 1 auto; height: 0; }
 }
-.no-js .news-controls { display: none; }
-.news-deck { flex: 1; }
 .news-list {
-  --news-gap: 1.5rem;
-  display: flex;
-  flex-direction: column;
+  --news-gap: 1.8rem;
   font-size: 1.1rem;
   line-height: 1.45;
   li {
@@ -261,45 +246,15 @@
   .venue { white-space: nowrap; }
   div { text-wrap: pretty; }
 }
-@media screen and (min-width: 761px) {
-  .js .news-list li { flex: 1 0 auto; }
-}
-.news-list:first-child li:first-child::before {
+.news-list li:first-child::before {
   background: #3274cb;
   box-shadow: 0 0 0 5px #e5f0ff;
 }
-@media screen {
-  .js .news-deck {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    touch-action: pan-y pinch-zoom;
-    .news-list { grid-area: 1 / 1; }
-    .news-list:not(.is-current) { visibility: hidden; }
-  }
-}
-@media screen and (prefers-reduced-motion: no-preference) {
-  .news-deck[data-direction] .is-current { animation: news-turn 230ms ease-out; }
-  .news-deck[data-direction="prev"] { --news-offset: -14px; }
-  @keyframes news-turn {
-    from { opacity: 0.25; transform: translateX(var(--news-offset, 14px)); }
-    to { opacity: 1; transform: none; }
-  }
-}
-.no-js .news-list + .news-list { margin-top: 1.5rem; }
-@media print {
-  .news-controls { display: none; }
-  .news-list + .news-list { margin-top: 1.5rem; }
-}
 
 @media (hover: hover) and (pointer: fine) {
-  .news-controls button[aria-disabled="false"]:hover {
-    background: var(--link);
-    border-color: var(--link);
-    color: white;
-  }
   .interests li:hover h3, .news-list li:hover time { color: var(--link); }
-  .news-deck .news-list li:hover::before,
-  .news-deck .news-list li:focus-within::before {
+  .news-list li:hover::before,
+  .news-list li:focus-within::before {
     background: var(--link);
     box-shadow: 0 0 0 5px #e5f0ff;
   }
@@ -392,8 +347,7 @@
     a { justify-self: start; margin-left: 0; }
   }
   .overview { grid-template-columns: 1fr; gap: 2.4rem; margin-top: 2.25rem; }
-  .news-deck, .interests { margin-top: 1.25rem; }
-  .news-controls button { width: 2.7rem; height: 2.7rem; }
+  .news-list, .interests { margin-top: 1.25rem; }
   .news-list { --news-gap: 1.45rem; font-size: 1.06rem; }
   .interests {
     li { gap: 0.8rem; }

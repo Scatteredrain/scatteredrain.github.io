@@ -25,65 +25,6 @@
     }
   }
 
-  const pager = document.querySelector('.news-controls');
-  if (pager) {
-    const deck = document.getElementById('news-list');
-    const pages = deck.querySelectorAll('.news-list');
-    const prev = pager.querySelector('.news-prev');
-    const next = pager.querySelector('.news-next');
-    const status = pager.querySelector('.news-page');
-    let current = 0;
-
-    function turn(direction) {
-      const target = current + direction;
-      if (!pages[target]) return;
-      if (pages[current].contains(document.activeElement)) {
-        (direction > 0 ? prev : next).focus({preventScroll: true});
-      }
-      deck.dataset.direction = direction > 0 ? 'next' : 'prev';
-      pages[current].classList.remove('is-current');
-      current = target;
-      pages[current].classList.add('is-current');
-      prev.setAttribute('aria-disabled', String(current === 0));
-      next.setAttribute('aria-disabled', String(current === pages.length - 1));
-      status.textContent = (current + 1) + ' / ' + pages.length;
-    }
-    prev.addEventListener('click', () => turn(-1));
-    next.addEventListener('click', () => turn(1));
-    pager.addEventListener('keydown', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      event.preventDefault();
-      turn(event.key === 'ArrowRight' ? 1 : -1);
-    });
-
-    let start;
-    deck.addEventListener('touchstart', event => {
-      start = event.touches.length === 1 ? event.touches[0] : null;
-    }, {passive: true});
-    deck.addEventListener('touchend', event => {
-      if (!start) return;
-      const end = event.changedTouches[0];
-      const dx = end.clientX - start.clientX;
-      const dy = end.clientY - start.clientY;
-      start = null;
-      if (Math.abs(dx) > Math.max(45, 1.5 * Math.abs(dy))) turn(dx < 0 ? 1 : -1);
-    }, {passive: true});
-
-    // Count a horizontal trackpad gesture once, leaving vertical page scrolling alone.
-    let distance = 0;
-    let resetGesture;
-    deck.addEventListener('wheel', event => {
-      if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
-      event.preventDefault();
-      clearTimeout(resetGesture);
-      resetGesture = setTimeout(() => { distance = 0; }, 180);
-      if (Math.abs(distance) >= 45) return;
-      distance += event.deltaX;
-      if (Math.abs(distance) >= 45) turn(Math.sign(distance));
-    }, {passive: false});
-  }
-
   // Leave hash navigation to the browser. Short final sections can share a scroll position.
   const links = [...nav.querySelectorAll('a')];
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
