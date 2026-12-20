@@ -10,7 +10,7 @@ description: "Research papers by Zhenyu Yi on multimodal learning, computer visi
     <h1>{{ page.title | escape }}</h1>
     <a class="more-link" href="{{ site.author.googlescholar | escape }}">Google Scholar <span aria-hidden="true">↗</span></a>
   </div>
-  <p class="author-note">* denotes equal contribution. <span id="paper-count" role="status"></span></p>
+  <p class="author-note">* Equal contribution · † Corresponding author <span id="paper-count" role="status"></span></p>
   <div class="paper-filters" role="group" aria-label="Filter papers" hidden>
     <button type="button" data-filter="all" aria-pressed="true">All</button>
     <button type="button" data-filter="first" aria-pressed="false">First &amp; co-first</button>

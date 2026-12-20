@@ -2,7 +2,7 @@
 published:
   - slug: cervithink
     short_name: CerviThink
-    rank: 5
+    rank: 8
     venue: MICCAI 2026
     title: "CerviThink: A Reinforced Visual Reasoning Framework for Cervical Cancer Cell Classification"
     authors:
@@ -19,7 +19,7 @@ published:
 
   - slug: samix
     short_name: SAMIX
-    rank: 6
+    rank: 7
     venue: CVPR 2026
     title: "SAMIX: Reinforcing SAM2 with Semantic Adapter and Reference Selecting Policy for Mix-Supervised Segmentation"
     authors:
@@ -40,7 +40,7 @@ published:
 
   - slug: emrl
     short_name: E-MRL
-    rank: 7
+    rank: 10
     venue: MICCAI 2026
     title: "E-MRL: Cross-View Aligned Evidence-Driven Multimodal Reinforcement Learning for Reliable 3D Tumor Analysis"
     authors:
@@ -60,7 +60,7 @@ published:
 
   - slug: monobox
     short_name: MonoBox
-    rank: 8
+    rank: 9
     venue: AAAI 2025
     title: "MonoBox: Tightness-free Box-supervised Polyp Segmentation using Monotonicity Constraint"
     authors:

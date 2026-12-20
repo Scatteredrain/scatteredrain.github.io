@@ -14,6 +14,7 @@
 .paper-box:last-child { padding-bottom: 0; }
 .paper-box-image {
   display: block;
+  overflow: hidden;
   cursor: zoom-in;
   border: 1px solid var(--rule);
   padding: 0.5rem;
@@ -54,6 +55,7 @@
   color: var(--ink);
   font: 650 1.3rem/1.28 "Source Sans 3", sans-serif;
   letter-spacing: -0.014em;
+  text-wrap: pretty;
 }
 .paper-authors, .paper-summary {
   margin: 0.5rem 0 0;
@@ -119,7 +121,7 @@
 .pi-card {
   .paper-badge { margin: 0; padding-top: 0.1rem; font-size: 1rem; }
   .paper-role { display: block; margin: 0.4rem 0 0; padding: 0; border: none; }
-  .pi-title { font-size: 1.22rem; text-wrap: pretty; }
+  .pi-title { font-size: 1.22rem; }
   .pi-title span { color: var(--link); font-size: 0.9em; }
   .paper-authors { margin-top: 0.4rem; }
 }
@@ -152,6 +154,7 @@
 }
 .pl-back { display: inline-block; margin-bottom: 1.8rem; font-weight: 580; font-size: 1.05rem; }
 .pl-wrap { max-width: 54rem; margin-inline: auto; }
+.pl-title { text-wrap: balance; }
 .pl-authors { margin-top: 1.3rem; }
 .pl-authors span { display: inline-block; }
 .pl-header .paper-badge { display: block; }
@@ -194,6 +197,36 @@
     text-decoration-thickness: 1px;
   }
   .paper-links a:hover, .pl-copy:hover { background: #dbeafa; border-color: #aec9e8; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .paper-box, .pi-card {
+    position: relative;
+    isolation: isolate;
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0.45rem -0.85rem;
+      border-radius: 14px;
+      background: #f5f9fe;
+      opacity: 0;
+      pointer-events: none;
+    }
+    &:hover::before, &:focus-within::before { opacity: 1; }
+  }
+  .paper-box:last-child::before { bottom: -0.85rem; }
+  .paper-box:hover .paper-box-image, .paper-box:focus-within .paper-box-image {
+    border-color: #b7cfe9;
+    box-shadow: 0 5px 16px rgba(28, 73, 126, 0.1);
+  }
+  .paper-box-image { background: white; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .paper-box::before, .pi-card::before { transition: opacity 200ms ease-out; }
+  .paper-box-image { transition: box-shadow 220ms, border-color 220ms; }
+  .paper-box-image img { transition: transform 260ms ease-out; }
+  .paper-box:hover .paper-box-image img { transform: scale(1.025); }
+  .paper-box .paper-box-image:hover img { transform: scale(1.05); }
 }
 @media (max-width: 360px) {
   .paper-badge-accent + .paper-role {

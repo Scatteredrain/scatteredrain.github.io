@@ -1,7 +1,7 @@
 ---
 title: "SALI: Short-Term Alignment and Long-Term Interaction Network for Colonoscopy Video Polyp Segmentation"
 short_name: SALI
-rank: 9
+rank: 6
 venue: "MICCAI 2024"
 venue_note: "Oral (<3%)"
 authors:

@@ -80,6 +80,7 @@ redirect_from:
           <h3>Robust &amp; Data-Efficient Learning</h3>
           <p>What helps models generalize when examples are scarce or labels are noisy, incomplete, or indirect?</p>
           <div class="related-papers">
+            <a href="#paper-distill-icl">Distill-ICL <span aria-hidden="true">↓</span></a>
             <a href="#paper-phenomil">PhenoMIL <span aria-hidden="true">↓</span></a>
             <a href="#paper-brain-adapter">Brain-Adapter <span aria-hidden="true">↓</span></a>
           </div>
@@ -117,25 +118,7 @@ redirect_from:
     </ul>
   </section>
 
-  <section aria-labelledby="news-heading" id="news">
-    <div class="section-heading">
-      <h2 class="section-title" id="news-heading">News</h2>
-      <button class="news-toggle" type="button" aria-controls="news-list" aria-expanded="false">
-        <span>View all</span>
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
-      </button>
-    </div>
-    <ul class="news-list" id="news-list">
-      <li><time datetime="2026-12">Dec 2026</time><div><a href="https://openreview.net/forum?id=n3DF5lNthB" title="Distilling Reasoning Chain and Chain-Local Experiences for Few-Shot Multimodal In-Context Learning">Distill-ICL</a> and <a href="https://arxiv.org/html/2612.18150v2" title="Cross-modal Heterogeneous Privileged Policy Optimization for Medical Image Understanding">HiPPO</a> were accepted at <strong>ICLR&nbsp;2027</strong>.</div></li>
-      <li><time datetime="2026-12">Dec 2026</time><div>Our paper <a href="/papers/carve/">CARVE</a> was accepted at <strong>AAAI&nbsp;2027</strong>.</div></li>
-      <li><time datetime="2026-08">Aug 2026</time><div><a href="/papers/phenomil/">PhenoMIL</a> was accepted by <strong>Medical Image Analysis&nbsp;(MedIA)</strong>.</div></li>
-      <li><time datetime="2026-06">Jun 2026</time><div><a href="/papers/endovlm/">EndoVLM</a> and <a href="/papers/brain-adapter/">Brain-Adapter</a> were accepted at <strong class="venue">MICCAI 2026</strong>.</div></li>
-      <li><time datetime="2026-06">Jun 2026</time><div><a href="https://link.springer.com/chapter/10.1007/978-3-032-38079-1_23">E-MRL</a> and <a href="https://link.springer.com/chapter/10.1007/978-3-032-38062-3_9">CerviThink</a> were accepted at <strong class="venue">MICCAI 2026</strong>.</div></li>
-      <li><time datetime="2026-02">Feb 2026</time><div><a href="https://github.com/Huster-Hq/SAMIX">SAMIX</a> was accepted at <strong>CVPR 2026</strong>. Congratulations to Qiang Hu!</div></li>
-      <li><time datetime="2024-12">Dec 2024</time><div><a href="https://ojs.aaai.org/index.php/AAAI/article/view/32371">MonoBox</a> was accepted at <strong>AAAI 2025</strong>.</div></li>
-      <li><time datetime="2024-09">Sep 2024</time><div><a href="/papers/sali/">SALI</a> was selected for an <strong>oral presentation</strong> (&lt;3%) at <strong>MICCAI 2024</strong>.</div></li>
-    </ul>
-  </section>
+  {% include news.html %}
 </div>
 
 <section class="publications" id="publications" aria-labelledby="selected">
@@ -143,7 +126,7 @@ redirect_from:
     <h2 class="section-title" id="selected">Selected Publications</h2>
     <a class="more-link" href="{{ '/papers/' | relative_url }}">Browse papers &amp; preprints <span aria-hidden="true">→</span></a>
   </div>
-  <p class="author-note">* denotes equal contribution.</p>
+  <p class="author-note">* Equal contribution · † Corresponding author</p>
 
   {% assign selected = site.papers | concat: site.data.bibliography.published | where_exp: "p", "p.rank" | sort: "rank" %}
   {% for paper in selected %}
@@ -155,20 +138,6 @@ redirect_from:
 Archived homepage drafts. Current preprints are listed separately in _data/bibliography.yml.
 <span class='anchor' id='preprints'></span>
 <h2 class="section-title">📄 Preprints</h2>
-
-<div class="paper-box">
-  <div class="paper-box-image">
-    <div class="paper-badge">Preprint</div>
-    <img src="images/distill-icl.jpg" alt="Distill-ICL teaser" />
-  </div>
-  <div class="paper-box-text">
-    <div class="paper-title">Distill-ICL: Distilling Few-shot Demonstrations into Robust Reasoning Guidance for Multimodal In-Context Learning</div>
-    <div class="paper-authors">Qiang Hu, Yuxuan Luo, <strong>Zhenyu Yi</strong>, Ying Chen, Yingjie Guo, Yuanhong Xie, Huimin Chen, Qiang Li, Zhiwei Wang.</div>
-    <ul class="paper-note-list">
-      <li>A training-free multimodal in-context learning framework that distills demonstrations into shared reasoning chains and local execution guidance.</li>
-    </ul>
-  </div>
-</div>
 
 <div class="paper-box">
   <div class="paper-box-image">
