@@ -1,4 +1,5 @@
 # Papers with a local detail page live in _papers. The homepage uses rank for its selection.
+# Accepted papers listed only in the full directory live under additional_published.
 published:
   - slug: cervithink
     short_name: CerviThink
@@ -77,6 +78,31 @@ published:
       paper: https://ojs.aaai.org/index.php/AAAI/article/view/32371
       arxiv: https://arxiv.org/pdf/2404.01188v4
       code: https://github.com/Huster-Hq/MonoBox
+
+additional_published:
+  - slug: hippo
+    short_name: HiPPO
+    rank: 6.5
+    venue: ICLR 2027
+    venue_note: Accepted
+    title: "Cross-modal Heterogeneous Privileged Policy Optimization for Medical Image Understanding"
+    index_prefix: HiPPO
+    index_link_label: arXiv
+    authors:
+      - name: Juntao Jiang
+      - name: Wenqi Zhong
+      - name: Guangyu Guo
+      - name: Yiming Huang
+      - name: Zhenyu Yi
+      - name: Jianwei Xu
+      - name: Muxuan Gao
+      - name: Xiaobin Hu
+      - name: Ling Zhang
+      - name: Yong Liu
+      - name: Jiangning Zhang
+      - name: Zhongwei Qiu
+    links:
+      arxiv: https://arxiv.org/abs/2612.18150
 
 preprints:
   - title: "TraceScope: Tracing Failures from Evidence to Decision in Upper-GI Endoscopy"

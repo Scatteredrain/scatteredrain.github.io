@@ -17,7 +17,7 @@ description: "Research papers by Zhenyu Yi on multimodal learning, computer visi
     <button type="button" data-filter="published" aria-pressed="false">Published &amp; accepted</button>
     <button type="button" data-filter="preprints" aria-pressed="false">Preprints</button>
   </div>
-  {% assign published = site.papers | concat: site.data.bibliography.published | sort: "rank" %}
+  {% assign published = site.papers | concat: site.data.bibliography.published | concat: site.data.bibliography.additional_published | sort: "rank" %}
   {% include paper-list.html group="published" heading="Published & accepted" papers=published %}
   {% include paper-list.html group="preprints" heading="Preprints" papers=site.data.bibliography.preprints %}
 </div>

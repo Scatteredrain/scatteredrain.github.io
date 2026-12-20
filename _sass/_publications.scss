@@ -57,6 +57,14 @@
   letter-spacing: -0.014em;
   text-wrap: pretty;
 }
+.pi-link-label {
+  display: inline-block;
+  margin-left: 0.35rem;
+  color: var(--link);
+  font-size: 0.875rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
 .paper-authors, .paper-summary {
   margin: 0.5rem 0 0;
   line-height: 1.42;

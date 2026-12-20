@@ -9,7 +9,10 @@
         {% if author.note %}<span class="paper-role">{{ author.note | capitalize }} author</span>{% endif %}
       </div>
       <div>
-        <h3 class="pi-title">{{ p.title | escape }} <span aria-hidden="true">{% if p.url %}→{% else %}↗{% endif %}</span></h3>
+        <h3 class="pi-title">
+          {% if p.index_prefix %}{{ p.index_prefix | escape }}: {% endif %}{{ p.title | escape }}
+          {% if p.index_link_label %}<span class="pi-link-label">{{ p.index_link_label | escape }} <span aria-hidden="true">↗</span></span>{% else %}<span aria-hidden="true">{% if p.url %}→{% else %}↗{% endif %}</span>{% endif %}
+        </h3>
         {% include paper-byline.html authors=p.authors %}
       </div>
     </a>
