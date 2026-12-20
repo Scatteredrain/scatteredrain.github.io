@@ -15,11 +15,10 @@ authors:
   - name: Yingjie Guo
   - name: Yuanhong Xie
   - name: Huimin Chen
-    note: corresponding
+    corresponding: true
   - name: Qiang Li
   - name: Zhiwei Wang
-    note: corresponding
-author_note: "* Equal contribution · † Corresponding author"
+    corresponding: true
 image: "images/distill-icl.jpg"
 tldr: "Distill-ICL turns a few examples into a sequence of reasoning steps and shows a vision–language model which visual details to check at each step, without further training."
 overview: >-

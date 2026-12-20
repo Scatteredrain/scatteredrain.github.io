@@ -14,6 +14,7 @@ authors:
   - name: "Jiaxuan Zhao"
   - name: "Xu Han"
   - name: "Lichi Zhang"
+    corresponding: true
 image: "images/brain-adapter.png"
 tldr: "Brain-Adapter uses radiology reports to adapt a 2D vision–language model to 3D brain CT classification without slice-level annotations."
 abstract: >-

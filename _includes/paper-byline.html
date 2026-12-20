@@ -1,6 +1,6 @@
 <div class="paper-authors">
   {% for a in include.authors %}
-    {%- capture credit -%}{{ a.name | escape }}{% if a.note == 'co-first' %}*{% elsif a.note == 'corresponding' %}†{% endif %}{%- endcapture -%}
+    {%- capture credit -%}{{ a.name | escape }}{% include author-marks.html author=a %}{%- endcapture -%}
     {%- if a.name == site.author.name -%}<strong>{{ credit }}</strong>{%- else -%}{{ credit }}{%- endif -%}
     {%- unless forloop.last %}, {% endunless %}
   {% endfor %}

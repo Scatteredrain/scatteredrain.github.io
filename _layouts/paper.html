@@ -14,10 +14,16 @@ layout: default
     {% if page.authors %}
       <div class="pl-authors">
         {% for a in page.authors %}
-          <span{% if a.note %} class="pl-author-{{ a.note }}"{% endif %}>{{ a.name }}{% if a.note == 'co-first' %}<sup>*</sup>{% elsif a.note == 'corresponding' %}<sup>†</sup>{% endif %}</span>{% unless forloop.last %}, {% endunless %}
+          <span{% if a.note %} class="pl-author-{{ a.note }}"{% endif %}>{{ a.name }}{% include author-marks.html author=a %}</span>{% unless forloop.last %}, {% endunless %}
         {% endfor %}
       </div>
-      {% if page.author_note %}<div class="pl-author-note">{{ page.author_note }}</div>{% endif %}
+      {% assign cofirst = page.authors | where: "note", "co-first" %}
+      {% assign corresponding = page.authors | where: "corresponding", true %}
+      {% assign legacy_corresponding = page.authors | where: "note", "corresponding" %}
+      {% assign corresponding = corresponding | concat: legacy_corresponding %}
+      {% if cofirst.size > 0 or corresponding.size > 0 %}
+        <div class="pl-author-note">{% if cofirst.size > 0 %}* Equal contribution{% endif %}{% if cofirst.size > 0 and corresponding.size > 0 %} · {% endif %}{% if corresponding.size > 0 %}† Corresponding author{% endif %}</div>
+      {% endif %}
     {% endif %}
   </header>
 

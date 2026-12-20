@@ -12,6 +12,7 @@ published:
       - name: Zhenyu Yi
       - name: Qian Wang
       - name: Lichi Zhang
+        corresponding: true
     image: images/cervithink.jpg
     tldr: "CerviThink trains a vision–language model to examine both a cervical cell and its surroundings before classifying it."
     links:
@@ -33,6 +34,7 @@ published:
       - name: Ge-Peng Ji
       - name: Qiang Li
       - name: Zhiwei Wang
+        corresponding: true
     image: images/samix.gif
     animated: true
     tldr: "SAMIX adapts SAM2 to learn from a mix of annotation types and uses reinforcement learning to select reference images."
@@ -48,11 +50,13 @@ published:
     authors:
       - name: Sijing Li
       - name: Zhongwei Qiu
+        corresponding: true
       - name: Zhuoya Wang
       - name: Boxiang Yun
       - name: Zhenyu Yi
       - name: Jianwei Xu
       - name: Wenqiao Zhang
+        corresponding: true
       - name: Yingda Xia
       - name: Ling Zhang
     image: images/emrl.png
@@ -73,6 +77,7 @@ published:
       - name: Mei Liu
       - name: Qiang Li
       - name: Zhiwei Wang
+        corresponding: true
     image: images/monobox.png
     tldr: "MonoBox learns to segment polyps from bounding boxes even when the boxes fit loosely around the polyp."
     links:
@@ -91,8 +96,11 @@ additional_published:
     index_link_label: arXiv
     authors:
       - name: Juntao Jiang
+        note: co-first
       - name: Wenqi Zhong
+        note: co-first
       - name: Guangyu Guo
+        note: co-first
       - name: Yiming Huang
       - name: Zhenyu Yi
       - name: Jianwei Xu
@@ -101,7 +109,9 @@ additional_published:
       - name: Ling Zhang
       - name: Yong Liu
       - name: Jiangning Zhang
+        corresponding: true
       - name: Zhongwei Qiu
+        corresponding: true
     links:
       arxiv: https://arxiv.org/abs/2612.18150
 
@@ -114,8 +124,10 @@ preprints:
       arxiv: https://arxiv.org/abs/2612.05242
     authors:
       - name: Zhenyu Yi
-        note: first
+        note: co-first
       - name: Jianwei Xu
+        note: co-first
+        corresponding: true
       - name: Yue Hu
       - name: Qiang Hu
       - name: Sijing Li
@@ -124,8 +136,11 @@ preprints:
       - name: Liang Huang
       - name: Jian Wu
       - name: Haochao Ying
+        corresponding: true
       - name: Bin Lv
+        corresponding: true
       - name: Ling Zhang
+        corresponding: true
 
   - title: "EXACT: Executable Answer Contracts for Tool-Augmented Medical Visual Reasoning"
     short_name: EXACT
@@ -143,6 +158,7 @@ preprints:
       - name: Juntao Jiang
       - name: Yusong Sun
       - name: Lichi Zhang
+        corresponding: true
 
   - title: "FoMNet: Adaptive Kernels Meet Contextual Matching for Cross-Modal Homography Estimation"
     venue: arXiv · Nov 2026
@@ -180,7 +196,9 @@ preprints:
       - name: Ling Zhang
       - name: Yong Liu
       - name: Jiangning Zhang
+        corresponding: true
       - name: Zhongwei Qiu
+        corresponding: true
 
   - title: "PPGL-Swarm: Integrated Multimodal Risk Stratification and Hereditary Syndrome Detection in Pheochromocytoma and Paraganglioma"
     venue: arXiv · Mar 2026
@@ -188,7 +206,9 @@ preprints:
       arxiv: https://arxiv.org/abs/2603.21700
     authors:
       - name: Zelin Liu
+        note: co-first
       - name: Xiangfu Yu
+        note: co-first
       - name: Jie Huang
       - name: Ge Wang
       - name: Yizhe Yuan
@@ -196,3 +216,4 @@ preprints:
       - name: Jing Xie
       - name: Haotian Jiang
       - name: Lichi Zhang
+        corresponding: true

@@ -13,8 +13,9 @@ authors:
   - name: "Fang Peng"
   - name: "Mei Liu"
   - name: "Qiang Li"
+    corresponding: true
   - name: "Zhiwei Wang"
-author_note: "* denotes co-first author (equal contribution)"
+    corresponding: true
 image: "images/sali.png"
 tldr: "SALI aligns adjacent video frames and recalls earlier views of a polyp to segment it when motion or poor visibility obscures its boundaries."
 abstract: >-

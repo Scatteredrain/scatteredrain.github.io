@@ -1,0 +1,5 @@
+{%- capture marks -%}
+  {%- if include.author.note == 'co-first' -%}*{%- endif -%}
+  {%- if include.author.corresponding or include.author.note == 'corresponding' -%}†{%- endif -%}
+{%- endcapture -%}
+{%- unless marks == '' -%}<sup>{{ marks }}</sup>{%- endunless -%}

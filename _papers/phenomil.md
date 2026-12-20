@@ -23,9 +23,11 @@ authors:
   - name: "Jiang Liu"
   - name: "Xiaoteng Wang"
   - name: "Yingda Xia"
+    corresponding: true
   - name: "Bin Lv"
+    corresponding: true
   - name: "Ling Zhang"
-author_note: "* denotes co-first author (equal contribution)"
+    corresponding: true
 image: "images/phenomil.png"
 tldr: "PhenoMIL learns from a small set of phenotype labels to identify endoscopic images that show signs of H. pylori infection. We evaluated it on 303,910 images from 6,388 patients."
 abstract: >-

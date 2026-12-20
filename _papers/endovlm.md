@@ -7,15 +7,16 @@ authors:
   - name: "Zhenyu Yi"
     note: "co-first"
   - name: "Jianwei Xu"
+    corresponding: true
     note: "co-first"
   - name: "Yue Hu"
   - name: "Zhongwei Qiu"
   - name: "Sijing Li"
   - name: "Liang Huang"
   - name: "Bin Lv"
+    corresponding: true
   - name: "Ling Zhang"
   - name: "Yingda Xia"
-author_note: "* denotes co-first author (equal contribution)"
 image: "images/endovlm.png"
 tldr: "EndoVLM learns from over 348,000 endoscopy exams by matching anatomical descriptions in reports to the frames they describe."
 abstract: >-
