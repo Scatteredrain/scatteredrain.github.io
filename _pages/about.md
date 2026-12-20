@@ -64,8 +64,8 @@ redirect_from:
           <path d="M5 16q11-15 22 0-11 15-22 0Z"/><circle cx="16" cy="16" r="3.6"/>
         </svg>
         <div>
-          <h3>Visual Representation Learning</h3>
-          <p>How can models learn features that transfer across tasks without losing subtle details in images and video?</p>
+          <h3>Multimodal Learning</h3>
+          <p>Learning transferable representations across vision and language.</p>
           <div class="related-papers">
             <a href="#paper-endovlm">EndoVLM <span aria-hidden="true">↓</span></a>
             <a href="#paper-sali">SALI <span aria-hidden="true">↓</span></a>
@@ -78,7 +78,7 @@ redirect_from:
         </svg>
         <div>
           <h3>Robust &amp; Data-Efficient Learning</h3>
-          <p>What helps models generalize when examples are scarce or labels are noisy, incomplete, or indirect?</p>
+          <p>Improving generalization under limited or imperfect supervision.</p>
           <div class="related-papers">
             <a href="#paper-distill-icl">Distill-ICL <span aria-hidden="true">↓</span></a>
             <a href="#paper-phenomil">PhenoMIL <span aria-hidden="true">↓</span></a>
@@ -92,8 +92,8 @@ redirect_from:
           <circle cx="16" cy="6" r="3.5"/><circle cx="16" cy="16" r="3"/><circle cx="7" cy="24" r="3.5"/><circle cx="25" cy="24" r="3.5"/>
         </svg>
         <div>
-          <h3>Efficient Multimodal Inference</h3>
-          <p>How can a model decide which details to preserve when compressing a long video or a 3D scan?</p>
+          <h3>Efficient Foundation Models</h3>
+          <p>Improving the computational efficiency of large multimodal models.</p>
           <div class="related-papers">
             <a href="#paper-carve">CARVE <span aria-hidden="true">↓</span></a>
           </div>
@@ -104,8 +104,8 @@ redirect_from:
           <circle cx="14" cy="14" r="10"/><path d="m21 21 7 7M9.5 14l3.2 3.2 6-6.2"/>
         </svg>
         <div>
-          <h3>Evidence-Grounded Reasoning</h3>
-          <p>When a model gets an answer wrong, did it miss a visual clue or draw the wrong conclusion from it?</p>
+          <h3>Trustworthy AI</h3>
+          <p>Developing reliable multimodal reasoning and principled model evaluation.</p>
           <div class="related-papers">
             {% for paper in site.data.bibliography.preprints %}
               {% if paper.topic == 'evidence' %}
