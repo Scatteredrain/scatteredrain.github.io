@@ -1,0 +1,15 @@
+<svg class="research-flow" viewBox="0 0 52 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="flow-{{ include.id }}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="100">
+      <stop stop-color="currentColor"/>
+      <stop offset="1" class="flow-end"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#flow-{{ include.id }})" stroke-width="1">
+    {% for i in (-3..3) %}
+      {% assign spread = i | times: 5 %}
+      <path d="M26 0 C26 28 {{ 7 | plus: spread }} 29 26 50 S26 72 26 100" vector-effect="non-scaling-stroke" opacity=".34"/>
+    {% endfor %}
+    <path class="flow-pulse" d="M26 0 C26 28 7 29 26 50 S26 72 26 100" pathLength="100" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -130,39 +130,81 @@
   gap: 1rem;
 }
 .interests, .news-window { margin-top: 1.65rem; }
+// A continuous thread connects the topics, even when a paper list wraps.
 .interests {
+  --node: 3rem;
+  --interval: 1.65rem;
   display: grid;
-  gap: 1.35rem;
-  li { display: flex; gap: 1rem; }
-  h3 { font-size: 1.16rem; line-height: 1.3; margin-bottom: 0.22rem; }
-  p { font-size: 1.025rem; color: var(--muted); line-height: 1.45; text-wrap: pretty; }
-  svg {
-    margin-top: 0.12rem;
-    width: 2.65rem;
-    height: 2.65rem;
-    padding: 0.53rem;
-    border-radius: 12px;
-    flex: none;
+  gap: var(--interval);
+  .vision { --accent: var(--link); --next: var(--blue); }
+  .layers { --accent: var(--blue); --next: var(--aqua); }
+  .evidence { --accent: var(--aqua); }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--node) minmax(0, 1fr);
+    gap: 1.1rem;
+    color: var(--accent);
+  }
+  h3 { font-size: 1.17rem; line-height: 1.3; text-wrap: balance; }
+  p { margin-top: .24rem; font-size: 1.025rem; color: var(--muted); line-height: 1.4; text-wrap: pretty; }
+  .topic-icon {
+    width: var(--node);
+    height: var(--node);
+    padding: .67rem;
+    border-radius: 50%;
+    background: var(--paper);
+    background: color-mix(in srgb, currentColor 9%, var(--bg));
+    border: 1px solid var(--edge);
+    border-color: color-mix(in srgb, currentColor 45%, var(--bg));
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 2;
   }
-  .vision { color: var(--link); background: var(--sky); }
-  .layers { color: var(--aqua); background: rgba(99,210,182,.1); }
-  .evidence { color: var(--blue); background: rgba(111,157,255,.12); }
+  li:hover h3, li:focus-within h3 { color: var(--accent); }
+  li:hover .topic-icon, li:focus-within .topic-icon {
+    border-color: currentColor;
+    box-shadow: 0 0 18px color-mix(in srgb, currentColor 18%, transparent);
+  }
+}
+.research-flow {
+  position: absolute;
+  top: var(--node);
+  left: 0;
+  width: var(--node);
+  height: calc(100% + var(--interval) - var(--node));
+  pointer-events: none;
+  .flow-end { stop-color: var(--next); }
+  .flow-pulse { stroke-dasharray: 8 108; opacity: 0; }
+}
+.layers .research-flow { transform: scaleX(-1); }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .flow-pulse { opacity: .9; animation: research-stream 6s linear infinite; }
+  .layers .flow-pulse { animation-delay: -3s; }
+}
+@keyframes research-stream {
+  from { stroke-dashoffset: 10; }
+  50%, to { stroke-dashoffset: -100; }
 }
 .related-papers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 1rem;
-  margin-top: 0.2rem;
-  font-size: 0.975rem;
-  font-weight: 610;
-  a { padding-block: 0.14rem; }
-  span { margin-left: 0.12rem; }
-  a:hover { text-decoration: underline; }
+  margin: .26rem -.25rem 0 0;
+  text-wrap: balance;
+  font-size: .9rem;
+  font-weight: 560;
+  a {
+    display: inline-block;
+    margin: .32rem .25rem 0 0;
+    white-space: nowrap;
+    padding: .13rem .5rem;
+    color: inherit;
+    border-radius: 6px;
+    background: var(--paper);
+    background: color-mix(in srgb, currentColor 9%, var(--bg));
+    &:hover, &:focus-visible { background: color-mix(in srgb, currentColor 18%, var(--bg)); }
+  }
+  span { font-size: .82em; }
 }
 .more-link {
   display: inline-flex;
@@ -259,7 +301,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .interests li:hover h3, .news-list li:hover time { color: var(--link); }
+  .news-list li:hover time { color: var(--link); }
   .news-list li:hover::before,
   .news-list li:focus-within::before {
     background: var(--link);
@@ -273,20 +315,18 @@
 
 // Only decorative children move. Keep the pointer targets in place.
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .phd-notice, .news-list li::before, .news-list time, .interests h3 {
+  .phd-notice, .news-list li::before, .news-list time, .interests h3, .topic-icon {
     transition: box-shadow 200ms, border-color 200ms, background-color 180ms, color 180ms;
   }
-  .phd-notice svg, .interests svg, .related-papers span, .more-link span,
+  .phd-notice svg, .related-papers span, .more-link span,
   .contact-btn svg, .contact-btn i {
     display: inline-block;
     pointer-events: none;
     transition: transform 230ms cubic-bezier(0.2, 0.7, 0.3, 1);
   }
-  .interests li:hover svg { transform: scale(1.07) rotate(-4deg); }
   .contact-btn:hover, .contact-btn:focus-visible {
     svg, i { transform: translateY(-2px) rotate(-6deg); }
   }
-  .related-papers a[href^="#"]:hover span { transform: translateY(2px); }
   .related-papers a[href^="https"]:hover span { transform: translate(1px,-1px); }
   .more-link:hover span { transform: translateX(3px); }
   .phd-notice:hover svg, .phd-notice:focus-within svg { transform: translate(5px, -4px) rotate(-4deg); }
@@ -378,8 +418,9 @@
   .overview { grid-template-columns: 1fr; gap: 2.4rem; margin-top: 2.25rem; }
   .news-window, .interests { margin-top: 1.25rem; }
   .interests {
+    --node: 2.5rem;
     li { gap: .8rem; }
-    svg { width: 2.3rem; height: 2.3rem; padding: .46rem; }
+    .topic-icon { padding: .5rem; }
     h3 { font-size: 1.09rem; }
   }
   .record, .publications { padding-top: 2rem; margin-top: 2.2rem; }

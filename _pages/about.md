@@ -55,8 +55,9 @@ redirect_from:
   <section id="research" aria-labelledby="interests">
     <h2 class="section-title" id="interests">Research Interests</h2>
     <ul class="interests">
-      <li>
-        <svg class="vision" viewBox="0 0 32 32" aria-hidden="true">
+      <li class="vision">
+        {% include research-flow.html id="vision" %}
+        <svg class="topic-icon" viewBox="0 0 32 32" aria-hidden="true">
           <path d="M4 11V6a2 2 0 0 1 2-2h5m10 0h5a2 2 0 0 1 2 2v5m0 10v5a2 2 0 0 1-2 2h-5m-10 0H6a2 2 0 0 1-2-2v-5"/>
           <path d="M5 16q11-15 22 0-11 15-22 0Z"/><circle cx="16" cy="16" r="3.6"/>
         </svg>
@@ -64,39 +65,40 @@ redirect_from:
           <h3>Visual &amp; Multimodal Representation Learning</h3>
           <p>Learning transferable representations for visual and multimodal understanding.</p>
           <div class="related-papers">
-            <a href="#paper-endovlm">EndoVLM <span aria-hidden="true">↓</span></a>
+            <a href="#paper-endovlm">EndoVLM</a>
             <a href="https://github.com/Scatteredrain/GI-VLP">GI-VLP <span aria-hidden="true">↗</span></a>
-            <a href="#paper-brain-adapter">Brain-Adapter <span aria-hidden="true">↓</span></a>
-            <a href="#paper-sali">SALI <span aria-hidden="true">↓</span></a>
+            <a href="#paper-brain-adapter">Brain-Adapter</a>
+            <a href="#paper-sali">SALI</a>
             <a href="https://arxiv.org/abs/2611.34096">FoMNet <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </li>
-      <li>
-        <svg class="layers" viewBox="0 0 32 32" aria-hidden="true">
+      <li class="layers">
+        {% include research-flow.html id="layers" %}
+        <svg class="topic-icon" viewBox="0 0 32 32" aria-hidden="true">
           <path d="m3 10 13-7 13 7-13 7-13-7Zm0 6 13 7 13-7M3 22l13 7 13-7"/>
         </svg>
         <div>
           <h3>Data- &amp; Compute-Efficient AI</h3>
           <p>Advancing learning and inference with limited data and computation.</p>
           <div class="related-papers">
-            <a href="#paper-phenomil">PhenoMIL <span aria-hidden="true">↓</span></a>
-            <a href="#paper-monobox">MonoBox <span aria-hidden="true">↓</span></a>
-            <a href="#paper-samix">SAMIX <span aria-hidden="true">↓</span></a>
-            <a href="#paper-carve">CARVE <span aria-hidden="true">↓</span></a>
+            <a href="#paper-phenomil">PhenoMIL</a>
+            <a href="#paper-monobox">MonoBox</a>
+            <a href="#paper-samix">SAMIX</a>
+            <a href="#paper-carve">CARVE</a>
           </div>
         </div>
       </li>
-      <li>
-        <svg class="evidence" viewBox="0 0 32 32" aria-hidden="true">
+      <li class="evidence">
+        <svg class="topic-icon" viewBox="0 0 32 32" aria-hidden="true">
           <circle cx="14" cy="14" r="10"/><path d="m21 21 7 7M9.5 14l3.2 3.2 6-6.2"/>
         </svg>
         <div>
           <h3>Multimodal Reasoning &amp; Evaluation</h3>
           <p>Developing multimodal reasoning and evaluating its reliability.</p>
           <div class="related-papers">
-            <a href="#paper-distill-icl">Distill-ICL <span aria-hidden="true">↓</span></a>
-            <a href="#paper-cervithink">CerviThink <span aria-hidden="true">↓</span></a>
+            <a href="#paper-distill-icl">Distill-ICL</a>
+            <a href="#paper-cervithink">CerviThink</a>
             {% for paper in site.data.bibliography.preprints %}
               {% if paper.topic == 'evidence' %}
                 <a href="{{ paper.links.arxiv | escape }}">{{ paper.short_name }} <span aria-hidden="true">↗</span></a>
