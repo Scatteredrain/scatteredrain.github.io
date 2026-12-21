@@ -1,0 +1,114 @@
+html.viewing-figure { overflow: hidden; }
+[data-figure] {
+  display: block;
+  position: relative;
+  &::after {
+    content: "⤢";
+    position: absolute;
+    bottom: .45rem;
+    right: .45rem;
+    background: rgba(15, 16, 29, .8);
+    color: #fff;
+    font: 1.15rem/1.7rem sans-serif;
+    width: 1.7rem;
+    text-align: center;
+    border-radius: .45rem;
+    pointer-events: none;
+  }
+}
+.viewer:not([open]) { display: none; }
+.viewer {
+  padding: 0;
+  width: min(94vw, 72rem);
+  max-width: none;
+  max-height: 94vh;
+  max-height: 94dvh;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--text);
+  box-shadow: 0 24px 80px rgba(0,0,0,.32);
+  overscroll-behavior: contain;
+  &::backdrop {
+    background: rgba(5,6,16,.77);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
+  header, footer {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .5rem .85rem;
+  }
+  header { font-size: 1.05rem; }
+  footer { justify-content: space-between; font-size: 1rem; line-height: 1.3; }
+  button:not([hidden]), a {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    color: var(--ink);
+    &:hover, &:focus-visible { background: var(--sky); color: var(--link); }
+  }
+  svg {
+    width: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+#figure-name { overflow-wrap: anywhere; }
+#figure-count { color: var(--muted); font-size: .94rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.viewer-zoom { margin-left: auto; }
+.viewer:has(.zoomed) .plus { display: none; }
+.viewer-title { margin: auto; text-align: center; text-wrap: balance; }
+.viewer-frame {
+  overflow: auto;
+  max-height: 68vh;
+  max-height: 68dvh;
+  img { width: 100%; max-height: inherit; object-fit: contain; cursor: zoom-in; background: white; }
+  &.zoomed img { max-width: none; width: max(200%, 70rem); max-height: none; cursor: zoom-out; }
+}
+// Keep the navigation targets still when figures have different aspect ratios.
+.viewer[open].gallery {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 4.5rem;
+  height: min(91vh, 52rem);
+  height: min(91dvh, 52rem);
+  .viewer-frame {
+    display: flex;
+    max-height: none;
+    img { margin: auto; flex: none; }
+    &:not(.zoomed) img { max-height: 100%; }
+  }
+  .viewer-title { max-height: 100%; overflow: auto; }
+}
+@media (max-width: 600px) {
+  .viewer[open].gallery {
+    height: min(87vh, 130vw);
+    height: min(87dvh, 130vw);
+    grid-template-rows: auto minmax(0, 1fr) 6.8rem;
+  }
+  .viewer header, .viewer footer { padding: .4rem; gap: .15rem; font-size: .94rem; }
+  #figure-name { padding-left: .35rem; }
+  #figure-count { padding-left: .25rem; font-size: .82rem; }
+  .viewer-frame { max-height: 57vh; max-height: 57dvh; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .viewer-frame.zoomed img { cursor: grab; }
+  .viewer-frame.zoomed img:active { cursor: grabbing; }
+  [data-figure]::after { opacity: 0; }
+  [data-figure]:hover::after, [data-figure]:focus-visible::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-figure]::after { transition: opacity .18s; }
+  .viewer[open] { animation: open-figure .2s ease-out; }
+  @keyframes open-figure { from { opacity: 0; transform: scale(.985); } }
+}
+@media print {
+  [data-figure]::after, .viewer { display: none; }
+}

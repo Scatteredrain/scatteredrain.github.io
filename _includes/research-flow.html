@@ -36,7 +36,7 @@
         {% else %}
           {% assign target = work.links.arxiv | default: work.links.code %}
         {% endif %}
-        <a class="research-node{% if y > 50 %} below{% endif %}" style="--level: {{ y }}%" href="{{ target }}" aria-label="{{ work.short_name | escape }} · {{ venue | escape }}" title="{{ work.title | escape }} · {{ venue | escape }}">
+        <a class="research-node{% if y > 50 %} below{% endif %}" style="--level: {{ y }}%" href="{{ target }}" aria-label="{% unless work.title contains work.short_name %}{{ work.short_name | escape }} · {% endunless %}{{ work.title | escape }} · {{ venue | escape }}" data-venue="{{ venue | escape }}" data-title="{{ work.title | escape }}">
           <span class="node-dot" aria-hidden="true"></span>
           <span class="node-label">{{ work.short_name }}<small>{{ source }}</small></span>
         </a>

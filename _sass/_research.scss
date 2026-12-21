@@ -226,3 +226,32 @@
   #interests span { -webkit-text-fill-color: currentColor; }
   .node-dot::before { border: 2px solid; }
 }
+
+.timeline-years .active-year {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .4rem;
+}
+.research-preview {
+  position: fixed;
+  z-index: 4;
+  width: 21rem;
+  padding: .8rem 1rem .95rem;
+  background: var(--bar);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--edge);
+  border-top: 2px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.2);
+  pointer-events: none;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.32;
+  text-wrap: pretty;
+  strong { display: block; color: var(--accent); margin-bottom: .3rem; font-size: .9rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .research-preview { animation: preview-in .16s ease-out; }
+  @keyframes preview-in { from { opacity: 0; transform: translateY(3px); } }
+}

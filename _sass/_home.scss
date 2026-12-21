@@ -20,6 +20,16 @@
   .stars { opacity: .73; }
   .drizzle { opacity: .52; }
 }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .rain svg {
+    transform: translateY(var(--wave-y, 0));
+    transition: transform .6s ease-out;
+  }
+  .rain .stars {
+    transform: translate(var(--star-x, 0), var(--wave-y, 0));
+    transition: transform .85s ease-out;
+  }
+}
 [data-theme="light"] .rain { color: #704bd0; opacity: .8; }
 .portrait {
   grid-area: 1 / 2 / 3;

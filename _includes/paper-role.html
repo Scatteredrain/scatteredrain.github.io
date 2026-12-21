@@ -1,0 +1,3 @@
+{% if include.author.note == 'first' or include.author.note == 'co-first' or include.author.note == 'corresponding' %}
+  <span class="paper-role">{{ include.author.note | capitalize }} author</span>
+{% endif %}

@@ -3,10 +3,10 @@
   {% for p in include.papers %}
     {% assign author = p.authors | where: "name", site.author.name | first %}
     {% assign target = p.url | default: p.links.paper | default: p.links.arxiv %}
-    <a class="pi-card" href="{{ target | relative_url | escape }}"{% if author.note == 'first' or author.note == 'co-first' %} data-first{% endif %}>
+    <a class="pi-card" data-name="{{ p.short_name | escape }}" href="{{ target | relative_url | escape }}"{% if author.note == 'first' or author.note == 'co-first' %} data-first{% endif %}>
       <div class="paper-badge">
         {{ p.short_venue | default: p.venue | escape }}
-        {% if author.note == 'co-first' or author.note == 'corresponding' %}<span class="paper-role">{{ author.note | capitalize }} author</span>{% endif %}
+        {% include paper-role.html author=author %}
       </div>
       <div>
         <h3 class="pi-title">

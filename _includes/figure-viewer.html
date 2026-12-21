@@ -1,0 +1,25 @@
+<dialog class="viewer" aria-labelledby="figure-name" aria-describedby="figure-count">
+  <header>
+    <strong id="figure-name" aria-live="polite"></strong>
+    <span id="figure-count"></span>
+    <button type="button" class="viewer-zoom" aria-label="Zoom in" title="Zoom in">
+      <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg>
+    </button>
+    <a class="viewer-original" aria-label="Open original image in a new tab" title="Open original image" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L9 15M9 5H5v14h14v-4"/></svg>
+    </a>
+    <button type="button" class="viewer-close" aria-label="Close figure" title="Close (Esc)" autofocus>
+      <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+  </header>
+  <div class="viewer-frame"><img alt=""></div>
+  <footer>
+    <button type="button" class="viewer-prev" aria-label="Previous figure" title="Previous (←)">
+      <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+    </button>
+    <span class="viewer-title"></span>
+    <button type="button" class="viewer-next" aria-label="Next figure" title="Next (→)">
+      <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+    </button>
+  </footer>
+</dialog>

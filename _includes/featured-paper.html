@@ -2,7 +2,7 @@
 {% assign author = paper.authors | where: "name", site.author.name | first %}
 {% assign thumbnail = 'images/thumbs/' | append: paper.slug | append: '.webp' %}
 <article class="paper-box" id="paper-{{ paper.slug }}" aria-labelledby="title-{{ paper.slug }}" tabindex="-1">
-  <a class="paper-box-image" href="{{ paper.image | relative_url }}" aria-label="View full-size {{ paper.short_name | escape }} teaser">
+  <a data-figure="{{ paper.short_name | escape }}" class="paper-box-image" href="{{ paper.image | relative_url }}" aria-label="View full-size {{ paper.short_name | escape }} teaser">
     {% if paper.animated %}
       <picture>
         <source srcset="{{ thumbnail | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" media="(prefers-reduced-motion: reduce)">
@@ -16,9 +16,7 @@
     <div class="paper-badge">
       {{ paper.short_venue | default: paper.venue | escape }}
       {% if paper.venue_note contains 'Oral' %}<span class="paper-badge-accent">{{ paper.venue_note | escape }}</span>{% endif %}
-      {% if author.note == 'co-first' %}
-        <span class="paper-role">{{ author.note | capitalize }} author</span>
-      {% endif %}
+      {% include paper-role.html author=author %}
     </div>
     <a class="paper-title" id="title-{{ paper.slug }}" href="{{ paper.url | default: paper.links.paper | relative_url | escape }}">{{ paper.title | escape }}</a>
     {% include paper-byline.html authors=paper.authors %}

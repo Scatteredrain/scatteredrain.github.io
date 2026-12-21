@@ -7,7 +7,11 @@ layout: default
 
   <header class="pl-header">
     {% if page.venue %}
-      <span class="paper-badge">{{ page.venue }}{% if page.venue_note %} · {{ page.venue_note | escape }}{% endif %}</span>
+      {% assign author = page.authors | where: "name", site.author.name | first %}
+      <div class="paper-badge">
+        {{ page.venue }}{% if page.venue_note %} · {{ page.venue_note | escape }}{% endif %}
+        {% include paper-role.html author=author %}
+      </div>
     {% endif %}
     <h1 class="pl-title">{{ page.title }}</h1>
 
@@ -29,7 +33,7 @@ layout: default
 
   {% if page.image %}
     <figure class="pl-figure">
-      <a href="{{ page.image | relative_url }}" aria-label="View full-size figure">
+      <a data-figure="{{ page.short_name | escape }}" href="{{ page.image | relative_url }}" aria-label="View full-size figure">
         <img src="{{ page.image | relative_url }}" alt="{{ page.title }} teaser">
       </a>
     </figure>

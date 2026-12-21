@@ -93,6 +93,16 @@ a, button { transition: color 140ms, border-color 140ms, background-color 140ms;
 }
 
 .masthead {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--link), var(--blue), var(--aqua));
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+    pointer-events: none;
+  }
   position: sticky;
   z-index: 3;
   top: 0;

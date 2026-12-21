@@ -17,6 +17,9 @@
       <a class="footer-email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
+    {% if page.url == '/' or page.collection == 'papers' %}
+      {% include figure-viewer.html %}
+    {% endif %}
     {% include scripts.html %}
   </body>
 </html>
