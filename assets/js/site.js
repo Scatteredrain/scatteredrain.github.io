@@ -1,4 +1,18 @@
 (() => {
+  const root = document.documentElement;
+  const toggle = document.querySelector('.theme-toggle');
+  const labelToggle = () => {
+    toggle.title = root.dataset.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+    toggle.setAttribute('aria-label', toggle.title);
+  };
+  labelToggle();
+  toggle.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
+    try { localStorage.setItem('scatteredrain-theme', root.dataset.theme); } catch (_) {}
+    labelToggle();
+  });
+
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.site-nav');
   const setOpen = open => menu.setAttribute('aria-expanded', String(open));
@@ -16,7 +30,7 @@
       menu.focus();
     }
   });
-  window.matchMedia('(max-width: 760px)').addEventListener('change', () => setOpen(false));
+  window.matchMedia('(max-width: 850px)').addEventListener('change', () => setOpen(false));
 
   for (const link of document.querySelectorAll('a[href^="https://"], a[href^="http://"]')) {
     if (link.origin !== location.origin) {
@@ -81,10 +95,14 @@
       const top = section.getBoundingClientRect().top;
       if (top <= 120 || atEnd) current = i;
     });
-    if (atEnd) {
-      const target = links.findIndex(link => link.hash === location.hash);
-      if (target >= 0 && sections[target]?.getBoundingClientRect().top >= 0) current = target;
+    // Research and News share a row on wide screens.
+    const chosen = links.findIndex(link => link.hash === location.hash);
+    if (sections[chosen]?.offsetTop === sections[current].offsetTop) {
+      current = chosen;
+    } else if (current > 0 && sections[current - 1].offsetTop === sections[current].offsetTop) {
+      current--;
     }
+    if (atEnd && sections[chosen]?.getBoundingClientRect().top >= 0) current = chosen;
     if (activeLink === links[current]) return;
     activeLink?.removeAttribute('aria-current');
     activeLink = links[current];

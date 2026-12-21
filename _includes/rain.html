@@ -1,0 +1,37 @@
+<div class="rain" aria-hidden="true">
+  <svg viewBox="0 0 760 480" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="tide" x1="0%" x2="100%" y1="0%" y2="0%">
+        <stop stop-color="#808dfc" stop-opacity="0"/>
+        <stop offset=".32" stop-color="#818dfa" stop-opacity=".46"/>
+        <stop offset=".67" stop-color="#ba96ff"/>
+        <stop offset="1" stop-color="#86bbff" stop-opacity=".63"/>
+      </linearGradient>
+      <linearGradient id="drizzle" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop stop-color="currentColor" stop-opacity="0"/>
+        <stop offset="1" stop-color="currentColor"/>
+      </linearGradient>
+      <path id="glint" d="M0 -7Q.45 -.5 6 0Q.45 .5 0 7Q-.45 .5 -6 0Q-.45 -.5 0 -7" fill="currentColor"/>
+    </defs>
+    <g stroke="url(#tide)" stroke-width=".8" opacity=".52">
+      {% for i in (0..33) %}
+        {% assign d = i | times: 3 %}
+        <path d="M0 {{ 355 | plus: d }} C190 {{ 280 | plus: d }} 272 {{ 495 | minus: d }} 468 {{ 312 | plus: d }} S670 {{ 108 | plus: d }} 780 {{ 151 | minus: d }}"/>
+      {% endfor %}
+    </g>
+    <g class="drizzle" stroke="url(#drizzle)" stroke-linecap="round">
+      {% for i in (1..34) %}
+        {% assign x = i | times: i | times: 43 | modulo: 443 | plus: 308 %}
+        {% assign y = i | times: 137 | modulo: 359 | plus: 18 %}
+        <path d="M{{ x }} {{ y }} l-{{ i | modulo: 9 | plus: 4 }} {{ i | modulo: 9 | plus: 4 | times: 2 }}"/>
+      {% endfor %}
+    </g>
+    <g class="stars">
+      <use href="#glint" x="346" y="100"/><use href="#glint" x="608" y="302"/>
+      <use href="#glint" x="312" y="338"/><use href="#glint" x="672" y="71"/>
+      {% for i in (1..56) %}
+        <circle cx="{{ i | times: i | times: 53 | modulo: 491 | plus: 266 }}" cy="{{ i | times: 271 | modulo: 433 | plus: 14 }}" r="{% if i < 10 %}1.55{% else %}0.85{% endif %}" fill="currentColor"/>
+      {% endfor %}
+    </g>
+  </svg>
+</div>

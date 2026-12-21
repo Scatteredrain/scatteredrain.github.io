@@ -16,6 +16,7 @@
   display: block;
   overflow: hidden;
   cursor: zoom-in;
+  background: white;
   border: 1px solid var(--rule);
   padding: 0.5rem;
   border-radius: 12px;
@@ -41,14 +42,14 @@
   display: inline-block;
   margin-left: 0.45rem;
   padding-left: 0.65rem;
-  border-left: 1px solid #c6d4e4;
-  color: #266758;
+  border-left: 1px solid var(--edge);
+  color: var(--aqua);
   font-size: 0.92rem;
   line-height: 1;
   font-weight: 600;
 }
 .paper-box:target .paper-box-image {
-  border-color: #85b1de;
+  border-color: var(--link);
   box-shadow: 0 0 0 4px var(--sky);
 }
 .paper-title, .pi-title {
@@ -83,7 +84,7 @@
     font-weight: 610;
     padding: 0.23rem 0.75rem;
     background: var(--sky);
-    border: 1px solid #d9e7f8;
+    border: 1px solid var(--edge);
     border-radius: 7px;
     &::after { content: " ↗"; font: 0.8rem sans-serif; }
   }
@@ -111,14 +112,14 @@
     color: var(--text);
     padding: 0.45rem 0.9rem;
     border-radius: 8px;
-    border: 1px solid #cfdae8;
+    border: 1px solid var(--edge);
     font-weight: 590;
-    &[aria-pressed="true"] { color: white; background: var(--link); border-color: var(--link); }
+    &[aria-pressed="true"] { color: var(--bg); background: var(--link); border-color: var(--link); }
   }
 }
 .paper-group {
   margin-top: 2rem;
-  h2 { font-size: 1.55rem; padding-bottom: 0.85rem; border-bottom: 1px solid #bfd1e6; }
+  h2 { font-size: 1.55rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--rule); }
 }
 .pi-card:not([hidden]) {
   display: grid;
@@ -171,7 +172,7 @@
 .pl-figure {
   margin-block: 2rem;
   a { cursor: zoom-in; }
-  img { margin: auto; }
+  img { margin: auto; background: white; }
 }
 .pl-tldr {
   padding: 1.25rem 1.5rem;
@@ -188,24 +189,24 @@
   font-size: 0.95rem;
   padding: 0.35rem 0.9rem;
   border-radius: 7px;
-  border: 1px solid #cdd9e7;
+  border: 1px solid var(--edge);
 }
 .pl-bibtex {
   padding: 1.25rem;
   overflow-x: auto;
   border-radius: 10px;
-  background: var(--ink);
+  background: #191926;
   color: #fff;
   font: 0.88rem/1.55 "SFMono-Regular", Consolas, monospace;
 }
 @media (hover: hover) {
-  .paper-box-image:hover { border-color: #87add7; }
+  .paper-box-image:hover { border-color: var(--link); }
   .paper-title:hover, .pi-card:hover .pi-title {
     color: var(--link);
     text-decoration: underline;
     text-decoration-thickness: 1px;
   }
-  .paper-links a:hover, .pl-copy:hover { background: #dbeafa; border-color: #aec9e8; }
+  .paper-links a:hover, .pl-copy:hover { background: var(--paper); border-color: var(--link); }
 }
 @media (hover: hover) and (pointer: fine) {
   .paper-box, .pi-card {
@@ -217,7 +218,7 @@
       z-index: -1;
       inset: 0.45rem -0.85rem;
       border-radius: 14px;
-      background: #f5f9fe;
+      background: var(--paper);
       opacity: 0;
       pointer-events: none;
     }
@@ -225,10 +226,9 @@
   }
   .paper-box:last-child::before { bottom: -0.85rem; }
   .paper-box:hover .paper-box-image, .paper-box:focus-within .paper-box-image {
-    border-color: #b7cfe9;
-    box-shadow: 0 5px 16px rgba(28, 73, 126, 0.1);
+    border-color: var(--link);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.13);
   }
-  .paper-box-image { background: white; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .paper-box::before, .pi-card::before { transition: opacity 200ms ease-out; }

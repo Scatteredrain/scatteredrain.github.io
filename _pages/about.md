@@ -7,8 +7,9 @@ redirect_from:
 ---
 
 <section id="about-me" class="intro" aria-labelledby="name">
+  {% include rain.html %}
   <div class="intro-heading">
-    <h1 id="name">{{ site.author.name }} <span lang="zh-Hans">伊振宇</span></h1>
+    <h1 id="name"><span class="latin-name">{{ site.author.name }}</span> <span lang="zh-Hans">伊振宇</span></h1>
     <div class="profile-meta">
       <span class="location">
         <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" aria-hidden="true">
@@ -19,7 +20,9 @@ redirect_from:
       <span class="status">Open to collaboration</span>
     </div>
   </div>
-  <img class="portrait" src="{{ 'images/seaside.webp' | relative_url }}" alt="Illustration of Zhenyu Yi by the sea at sunset" width="1536" height="1024" fetchpriority="high">
+  <figure class="portrait">
+    <img src="{{ site.author.avatar | relative_url }}" alt="Zhenyu Yi at the Eiffel Tower in Paris" width="768" height="1024" fetchpriority="high">
+  </figure>
   <div class="intro-copy">
     <p>I’m a second-year M.S. student at <strong>Shanghai Jiao Tong University</strong>, advised by <a href="https://scholar.google.com/citations?user=YEYK0MoAAAAJ&amp;hl=zh-CN&amp;oi=ao">Lichi&nbsp;Zhang</a> and <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=m6ZNDewAAAAJ">Qian&nbsp;Wang</a>. My research focuses on <strong>medical AI</strong>, computer vision, and multimodal learning. I was a research intern at <a href="https://damo.alibaba.com/research-areas?language=en">Alibaba DAMO Academy</a>. I worked with <a href="https://huster-hq.github.io/">Qiang&nbsp;Hu</a> during my B.S. at <strong>Huazhong University of Science and Technology</strong>.</p>
     <div class="contacts">
@@ -29,7 +32,7 @@ redirect_from:
       </a>
       <a class="contact-btn" href="{{ site.author.googlescholar | escape }}">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 8.4 12 3l12 5.4-12 5.5L0 8.4Zm4 3.4v5.3c4.6 4.4 11.6 4.4 16 0v-5.3L12 16Z"/><path d="M22 10v6" stroke="currentColor" stroke-width="1.6"/></svg>
-        Scholar
+        Google Scholar
       </a>
       <a class="contact-btn" href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
       <a class="contact-btn" href="https://www.linkedin.com/in/{{ site.author.linkedin }}"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
@@ -38,13 +41,8 @@ redirect_from:
 </section>
 
 <aside id="phd" class="phd-notice" aria-label="PhD opportunities">
-  <svg viewBox="0 0 92 56" fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M2 40c23 13 36-13 21-14s-4 32 24 10" stroke="#6d9acb" stroke-width="1.7" stroke-dasharray="4 5"/>
-    <g stroke="#2b65ae" stroke-width="2">
-      <path d="m39 20 48-16-17 42-12-13-9 6 2-12Z" fill="#fff"/>
-      <path d="m51 27 36-23-29 29-9 6Z" fill="#94c4f6"/>
-      <path d="m58 33 12 13L87 4Z" fill="#c5dffb"/>
-    </g>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+    <path d="m2 10 20-8-8 20-4-8-8-4ZM10 14 22 2"/>
   </svg>
   <div>
     <h2>I’m looking for <strong>PhD opportunities</strong> starting in <strong>Fall 2028</strong>.</h2>
@@ -54,7 +52,7 @@ redirect_from:
 </aside>
 
 <div class="overview">
-  <section aria-labelledby="interests">
+  <section id="research" aria-labelledby="interests">
     <h2 class="section-title" id="interests">Research Interests</h2>
     <ul class="interests">
       <li>

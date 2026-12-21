@@ -1,13 +1,7 @@
 <header class="masthead">
   <div class="container header-inner">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.author.name }} home">
-      <svg width="43" height="40" viewBox="0 0 48 44" fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="32" cy="13" r="8.3" fill="#ffc65a"/>
-        <path d="M32 1v2M42 4l-2 2m6 7h-3" stroke="#edab33" stroke-width="2.3"/>
-        <path d="M12 31a8.4 8.4 0 0 1-1.1-16.7 12.2 12.2 0 0 1 23.5 2.4A7.2 7.2 0 1 1 35 31Z" fill="#deefff"/>
-        <path d="M10 30a7.9 7.9 0 0 1 .8-15.7 11.8 11.8 0 0 1 23 2.2A7 7 0 1 1 35 30h-3" stroke="#20497c" stroke-width="2.9"/>
-        <path d="m16 28-3 6m11-6-5.5 11m10-5-2.8 5.5" stroke="#4086cf" stroke-width="3.2"/>
-      </svg>
+      <img src="{{ 'images/favicon-32x32.png' | relative_url }}" width="32" height="32" alt="">
       Scatteredrain
     </a>
     <button class="menu-toggle" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="site-nav">
@@ -26,5 +20,11 @@
         <a href="{{ link.url | relative_url }}"{% if link.url == current_section %} aria-current="location"{% endif %}>{{ link.title }}</a>
       {% endfor %}
     </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="sun"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+      </svg>
+    </button>
   </div>
 </header>

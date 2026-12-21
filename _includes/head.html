@@ -1,7 +1,16 @@
 <meta charset="utf-8">
 {% include seo.html %}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>document.documentElement.className = 'js';</script>
+<meta name="theme-color" content="#0c0d15">
+<script>
+  document.documentElement.className = 'js';
+  try {
+    if (localStorage.getItem('scatteredrain-theme') === 'light') {
+      document.documentElement.dataset.theme = 'light';
+      document.querySelector('meta[name="theme-color"]').content = '#fafafd';
+    }
+  } catch (_) {}
+</script>
 <link rel="preload" href="{{ 'assets/fonts/source-sans-3.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ 'assets/fonts/source-serif-4.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ 'assets/fonts/manrope.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ 'assets/css/main.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
