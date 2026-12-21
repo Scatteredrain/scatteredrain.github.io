@@ -16,8 +16,13 @@
     <g stroke="url(#tide)" stroke-width=".8" opacity=".52">
       {% for i in (0..33) %}
         {% assign d = i | times: 3 %}
-        <path d="M0 {{ 355 | plus: d }} C190 {{ 280 | plus: d }} 272 {{ 495 | minus: d }} 468 {{ 312 | plus: d }} S670 {{ 108 | plus: d }} 780 {{ 151 | minus: d }}"/>
+        <path id="wave-{{ i }}" pathLength="100" d="M0 {{ 355 | plus: d }} C190 {{ 280 | plus: d }} 272 {{ 495 | minus: d }} 468 {{ 312 | plus: d }} S670 {{ 108 | plus: d }} 780 {{ 151 | minus: d }}"/>
       {% endfor %}
+    </g>
+    <g class="currents" stroke="url(#tide)" stroke-width="1.8" stroke-linecap="round">
+      <use href="#wave-4"/>
+      <use href="#wave-17"/>
+      <use href="#wave-30"/>
     </g>
     <g class="drizzle" stroke="url(#drizzle)" stroke-linecap="round">
       {% for i in (1..34) %}

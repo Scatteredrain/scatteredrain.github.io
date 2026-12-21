@@ -86,7 +86,13 @@
     background: var(--sky);
     border: 1px solid var(--edge);
     border-radius: 7px;
-    &::after { content: " ↗"; font: 0.8rem sans-serif; }
+    &::after {
+      content: "↗";
+      display: inline-block;
+      margin-left: .25em;
+      font: 0.8rem sans-serif;
+      pointer-events: none;
+    }
   }
 }
 
@@ -231,6 +237,8 @@
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .paper-links a::after { transition: transform 200ms ease-out; }
+  .paper-links a:hover::after, .paper-links a:focus-visible::after { transform: translate(2px,-2px); }
   .paper-box::before, .pi-card::before { transition: opacity 200ms ease-out; }
   .paper-box-image { transition: box-shadow 220ms, border-color 220ms; }
   .paper-box-image img { transition: transform 260ms ease-out; }
