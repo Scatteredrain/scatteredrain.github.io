@@ -1,0 +1,228 @@
+#interests span {
+  color: var(--link);
+  background: linear-gradient(105deg, var(--blue), var(--link));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.timeline-hint { font-size: .99rem; color: var(--muted); }
+.timeline {
+  --label-width: 28%;
+  --padding: clamp(1.15rem, 2.2vw, 2rem);
+  margin-top: 1.35rem;
+  padding: 1.2rem var(--padding) .65rem;
+  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 62%, var(--bg));
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+}
+.timeline-years {
+  display: flex;
+  margin-left: var(--label-width);
+  text-align: center;
+  font: 550 .9rem/1.6 var(--display);
+  letter-spacing: .06em;
+  color: var(--muted);
+  padding-bottom: .65rem;
+}
+.interests {
+  .vision { --accent: var(--link); }
+  .layers { --accent: var(--blue); }
+  .evidence { --accent: var(--aqua); }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--label-width) 1fr;
+    align-items: center;
+    color: var(--accent);
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 1.09rem; line-height: 1.28; text-wrap: balance; color: inherit; }
+  p { color: var(--muted); font-size: .94rem; line-height: 1.35; margin-top: .42rem; text-wrap: pretty; }
+}
+.topic-copy { position: relative; padding: 1.2rem 1.7rem 1.2rem 2.2rem; }
+.topic-icon {
+  position: absolute;
+  top: 1.2rem;
+  left: 0;
+  width: 1.55rem;
+  height: 1.55rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+.research-flow {
+  position: relative;
+  display: flex;
+  min-height: 9.6rem;
+  align-self: stretch;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    border-top: 1px solid;
+    opacity: .13;
+  }
+}
+.research-year {
+  display: flex;
+  position: relative;
+  width: var(--year-width);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-left: 1px dashed var(--edge);
+    opacity: .6;
+  }
+  time { display: none; }
+}
+.research-path {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  path { opacity: .58; stroke-width: 1.4; }
+  .flow-pulse { opacity: 0; stroke-width: 2; }
+}
+.research-node {
+  display: flex;
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 4.3rem;
+  position: relative;
+  top: var(--level);
+  transform: translateY(calc(.95rem - 100%));
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: column-reverse;
+  color: var(--ink);
+  white-space: nowrap;
+  text-align: center;
+  font-weight: 590;
+  line-height: 1.22;
+  font-size: 1rem;
+  border-radius: .6rem;
+  &.below { flex-direction: column; transform: translateY(-.95rem); }
+  small {
+    display: block;
+    font-weight: 480;
+    font-size: .79rem;
+    color: var(--muted);
+    margin-top: .12rem;
+  }
+  &:hover, &:focus-visible {
+    color: var(--accent);
+    .node-dot::before { transform: scale(1.18); }
+    .node-dot::after { opacity: .85; transform: scale(1); }
+  }
+}
+.node-dot {
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  position: relative;
+  color: var(--accent);
+  pointer-events: none;
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+  }
+  &::before {
+    inset: calc(50% - 5px);
+    background: currentColor;
+    box-shadow: 0 0 12px currentColor;
+  }
+  &::after {
+    inset: calc(50% - 10px);
+    border: 1px solid;
+    opacity: .38;
+    transform: scale(.87);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .node-dot::before, .node-dot::after { transition: transform .2s ease-out, opacity .2s; }
+  .research-path .flow-pulse { opacity: .85; animation: research-stream 9s linear infinite; }
+  .layers .flow-pulse { animation-delay: -3s; }
+  .evidence .flow-pulse { animation-delay: -6s; }
+}
+@keyframes research-stream {
+  from { stroke-dashoffset: 5; }
+  to { stroke-dashoffset: -103; }
+}
+@media (min-width: 901px) and (max-width: 1120px) {
+  .topic-copy { padding-left: 0; padding-right: 1rem; }
+  .topic-icon { display: none; }
+  .research-node { font-size: .93rem; }
+}
+// Allow long names to extend toward the adjacent staggered label.
+@media (min-width: 901px) {
+  .research-node:first-of-type .node-label { align-self: safe center; padding-inline: .35rem; }
+}
+@media (max-width: 900px) {
+  #research .section-heading { display: block; }
+  .timeline-hint { margin-top: .55rem; }
+  .timeline { margin-top: 1rem; padding: 0 1rem; }
+  .timeline-years, .research-path, .research-flow::before, .research-year.empty-year { display: none; }
+  .interests li { display: block; padding-block: 1.2rem; }
+  .interests li:first-child { border-top: none; }
+  .topic-icon { top: 0; }
+  .topic-copy { position: relative; padding: 0 0 .95rem 2.1rem; }
+  .research-flow {
+    display: block;
+    min-height: 0;
+    &::after {
+      content: "";
+      position: absolute;
+      left: 3.75rem;
+      top: 1.375rem;
+      bottom: 1.375rem;
+      border-left: 1px dashed currentColor;
+      opacity: .46;
+      z-index: -1;
+    }
+  }
+  .research-year {
+    display: block;
+    width: auto;
+    padding-left: 3.2rem;
+    &::before { display: none; }
+    time {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: .78rem;
+      font: 600 .85rem/1.4 var(--display);
+      color: var(--muted);
+    }
+  }
+  .research-node, .research-node.below {
+    flex-direction: row;
+    top: auto;
+    transform: none;
+    height: 2.75rem;
+    gap: .75rem;
+  }
+  .node-label {
+    flex: 1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: .98rem;
+    small { margin: 0; font-size: .83rem; }
+  }
+  .node-dot { width: 1.1rem; }
+  .node-dot::before { inset: calc(50% - 4px); }
+  .node-dot::after { inset: calc(50% - 8px); }
+}
+@media print, (forced-colors: active) {
+  #interests span { -webkit-text-fill-color: currentColor; }
+  .node-dot::before { border: 2px solid; }
+}

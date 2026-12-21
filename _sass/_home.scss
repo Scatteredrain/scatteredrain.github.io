@@ -112,12 +112,7 @@
   p { color: var(--muted); font-size: 1rem; margin-top: .13rem; }
   a { margin-left: auto; font-size: 1rem; font-weight: 610; white-space: nowrap; }
 }
-.overview {
-  display: grid;
-  grid-template-columns: 1.07fr 1fr;
-  gap: 6%;
-  margin-top: 3.25rem;
-}
+.overview { margin-top: 3.25rem; }
 .section-title {
   font-size: clamp(1.47rem, 2.2vw, 1.82rem);
   font-weight: 740;
@@ -129,83 +124,6 @@
   justify-content: space-between;
   gap: 1rem;
 }
-.interests, .news-window { margin-top: 1.65rem; }
-// A continuous thread connects the topics, even when a paper list wraps.
-.interests {
-  --node: 3rem;
-  --interval: 1.65rem;
-  display: grid;
-  gap: var(--interval);
-  .vision { --accent: var(--link); --next: var(--blue); }
-  .layers { --accent: var(--blue); --next: var(--aqua); }
-  .evidence { --accent: var(--aqua); }
-  li {
-    position: relative;
-    display: grid;
-    grid-template-columns: var(--node) minmax(0, 1fr);
-    gap: 1.1rem;
-    color: var(--accent);
-  }
-  h3 { font-size: 1.17rem; line-height: 1.3; text-wrap: balance; }
-  p { margin-top: .24rem; font-size: 1.025rem; color: var(--muted); line-height: 1.4; text-wrap: pretty; }
-  .topic-icon {
-    width: var(--node);
-    height: var(--node);
-    padding: .67rem;
-    border-radius: 50%;
-    background: var(--paper);
-    background: color-mix(in srgb, currentColor 9%, var(--bg));
-    border: 1px solid var(--edge);
-    border-color: color-mix(in srgb, currentColor 45%, var(--bg));
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 2;
-  }
-  li:hover h3, li:focus-within h3 { color: var(--accent); }
-  li:hover .topic-icon, li:focus-within .topic-icon {
-    border-color: currentColor;
-    box-shadow: 0 0 18px color-mix(in srgb, currentColor 18%, transparent);
-  }
-}
-.research-flow {
-  position: absolute;
-  top: var(--node);
-  left: 0;
-  width: var(--node);
-  height: calc(100% + var(--interval) - var(--node));
-  pointer-events: none;
-  .flow-end { stop-color: var(--next); }
-  .flow-pulse { stroke-dasharray: 8 108; opacity: 0; }
-}
-.layers .research-flow { transform: scaleX(-1); }
-@media screen and (prefers-reduced-motion: no-preference) {
-  .flow-pulse { opacity: .9; animation: research-stream 6s linear infinite; }
-  .layers .flow-pulse { animation-delay: -3s; }
-}
-@keyframes research-stream {
-  from { stroke-dashoffset: 10; }
-  50%, to { stroke-dashoffset: -100; }
-}
-.related-papers {
-  margin: .26rem -.25rem 0 0;
-  text-wrap: balance;
-  font-size: .9rem;
-  font-weight: 560;
-  a {
-    display: inline-block;
-    margin: .32rem .25rem 0 0;
-    white-space: nowrap;
-    padding: .13rem .5rem;
-    color: inherit;
-    border-radius: 6px;
-    background: var(--paper);
-    background: color-mix(in srgb, currentColor 9%, var(--bg));
-    &:hover, &:focus-visible { background: color-mix(in srgb, currentColor 18%, var(--bg)); }
-  }
-  span { font-size: .82em; }
-}
 .more-link {
   display: inline-flex;
   gap: 0.45rem;
@@ -216,7 +134,8 @@
   padding-block: 0.35rem;
   text-underline-offset: 0.2em;
 }
-#news { min-width: 0; }
+#news { margin-top: 2.7rem; }
+.news-window { margin-top: 1.25rem; }
 .news-scrollbar { display: none; }
 @media screen {
   #news { display: flex; flex-direction: column; }
@@ -230,10 +149,6 @@
     scrollbar-color: var(--thumb) var(--rule);
     scrollbar-width: thin;
   }
-}
-@media screen and (min-width: 761px) {
-  // Let Research Interests set the row height, independently of the number of updates.
-  .news-window { flex: 1 1 0%; min-height: 22rem; }
 }
 // Keep native scrolling and use a persistent thumb on systems with overlay scrollbars.
 @media screen and (forced-colors: none) {
@@ -300,6 +215,15 @@
   box-shadow: 0 0 0 5px var(--sky);
 }
 
+@media (min-width: 761px) {
+  .news-window { height: 13.6rem; }
+  .news-list {
+    --news-gap: 1.15rem;
+    li { display: grid; grid-template-columns: 6rem 1fr; gap: .75rem; }
+    time { margin: .05rem 0 0; }
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .news-list li:hover time { color: var(--link); }
   .news-list li:hover::before,
@@ -315,10 +239,10 @@
 
 // Only decorative children move. Keep the pointer targets in place.
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .phd-notice, .news-list li::before, .news-list time, .interests h3, .topic-icon {
+  .phd-notice, .news-list li::before, .news-list time {
     transition: box-shadow 200ms, border-color 200ms, background-color 180ms, color 180ms;
   }
-  .phd-notice svg, .related-papers span, .more-link span,
+  .phd-notice svg, .more-link span,
   .contact-btn svg, .contact-btn i {
     display: inline-block;
     pointer-events: none;
@@ -327,7 +251,6 @@
   .contact-btn:hover, .contact-btn:focus-visible {
     svg, i { transform: translateY(-2px) rotate(-6deg); }
   }
-  .related-papers a[href^="https"]:hover span { transform: translate(1px,-1px); }
   .more-link:hover span { transform: translateX(3px); }
   .phd-notice:hover svg, .phd-notice:focus-within svg { transform: translate(5px, -4px) rotate(-4deg); }
 }
@@ -386,7 +309,6 @@
 @media (max-width: 1030px) {
   .intro-copy { font-size: 1.075rem; }
   .contact-btn { padding-inline: .68rem; }
-  .overview { gap: 4%; }
   .intro { grid-template-columns: minmax(0, 1fr) 28%; }
 }
 @media (max-width: 850px) {
@@ -415,14 +337,7 @@
     p { margin-top: .45rem; line-height: 1.4; }
     a { grid-column: 2; margin-left: 0; justify-self: start; }
   }
-  .overview { grid-template-columns: 1fr; gap: 2.4rem; margin-top: 2.25rem; }
-  .news-window, .interests { margin-top: 1.25rem; }
-  .interests {
-    --node: 2.5rem;
-    li { gap: .8rem; }
-    .topic-icon { padding: .5rem; }
-    h3 { font-size: 1.09rem; }
-  }
+  .overview, #news { margin-top: 2.25rem; }
   .record, .publications { padding-top: 2rem; margin-top: 2.2rem; }
   .record-pair { grid-template-columns: 1fr; gap: 2.4rem; }
   .record li { grid-template-columns: 1fr; gap: .1rem; }

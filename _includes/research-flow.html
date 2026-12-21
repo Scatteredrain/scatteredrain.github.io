@@ -1,15 +1,51 @@
-<svg class="research-flow" viewBox="0 0 52 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-  <defs>
-    <linearGradient id="flow-{{ include.id }}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="100">
-      <stop stop-color="currentColor"/>
-      <stop offset="1" class="flow-end"/>
-    </linearGradient>
-  </defs>
-  <g stroke="url(#flow-{{ include.id }})" stroke-width="1">
-    {% for i in (-3..3) %}
-      {% assign spread = i | times: 5 %}
-      <path d="M26 0 C26 28 {{ 7 | plus: spread }} 29 26 50 S26 72 26 100" vector-effect="non-scaling-stroke" opacity=".34"/>
+{% comment %}Use the venue year for accepted work, and the release year for preprints and code.{% endcomment %}
+{% assign papers = '' | split: ',' %}
+{% for name in site.data.research[include.topic] %}
+  {% assign match = works | where: 'short_name', name %}
+  {% assign papers = papers | concat: match %}
+{% endfor %}
+<div class="research-flow">
+  {% assign start = 0 %}
+  {% assign curve = '' %}
+  {% for column in site.data.research.years %}
+    {% assign year = column.year | append: '' %}
+    {% assign entries = '' | split: ',' %}
+    {% for work in papers %}
+      {% assign label = work.short_venue | default: work.venue %}
+      {% if label contains year %}{% assign entries = entries | push: work %}{% endif %}
     {% endfor %}
-    <path class="flow-pulse" d="M26 0 C26 28 7 29 26 50 S26 72 26 100" pathLength="100" stroke-width="2.2" stroke-linecap="round"/>
-  </g>
-</svg>
+    <div class="research-year{% if entries.size == 0 %} empty-year{% endif %}" style="--year-width: {{ column.width }}%">
+      <time datetime="{{ year }}">{{ year }}</time>
+      {% for work in entries %}
+        {% comment %}Match the centre of each flex cell in the 1000-unit SVG viewBox.{% endcomment %}
+        {% assign x = forloop.index0 | plus: 0.5 | times: column.width | divided_by: entries.size | plus: start | times: 10 %}
+        {% assign y = forloop.index0 | modulo: 2 | times: 22 | plus: 39 %}
+        {% if entries.size == 1 %}{% assign y = 50 %}{% endif %}
+        {% if curve == '' %}
+          {% capture curve %}M{{ x }} {{ y }}{% endcapture %}
+        {% else %}
+          {% assign mid = prev_x | plus: x | divided_by: 2.0 %}
+          {% capture curve %}{{ curve }} C{{ mid }} {{ prev_y }} {{ mid }} {{ y }} {{ x }} {{ y }}{% endcapture %}
+        {% endif %}
+        {% assign prev_x = x %}
+        {% assign prev_y = y %}
+        {% assign venue = work.short_venue | default: work.venue %}
+        {% assign source = venue | split: ' ' | first %}
+        {% if work.rank %}
+          {% assign target = '#paper-' | append: work.slug %}
+        {% else %}
+          {% assign target = work.links.arxiv | default: work.links.code %}
+        {% endif %}
+        <a class="research-node{% if y > 50 %} below{% endif %}" style="--level: {{ y }}%" href="{{ target }}" aria-label="{{ work.short_name | escape }} · {{ venue | escape }}" title="{{ work.title | escape }} · {{ venue | escape }}">
+          <span class="node-dot" aria-hidden="true"></span>
+          <span class="node-label">{{ work.short_name }}<small>{{ source }}</small></span>
+        </a>
+      {% endfor %}
+    </div>
+    {% assign start = start | plus: column.width %}
+  {% endfor %}
+  <svg class="research-path" viewBox="0 0 1000 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <path d="{{ curve }}" stroke="currentColor" vector-effect="non-scaling-stroke" stroke-dasharray="4 5"/>
+    <path class="flow-pulse" d="{{ curve }}" stroke="currentColor" pathLength="100" stroke-dasharray="4 104" stroke-linecap="round"/>
+  </svg>
+</div>

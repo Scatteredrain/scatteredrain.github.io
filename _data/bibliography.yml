@@ -161,6 +161,7 @@ preprints:
         corresponding: true
 
   - title: "FoMNet: Adaptive Kernels Meet Contextual Matching for Cross-Modal Homography Estimation"
+    short_name: FoMNet
     venue: arXiv · Nov 2026
     links:
       arxiv: https://arxiv.org/abs/2611.34096

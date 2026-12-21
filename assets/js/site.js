@@ -95,13 +95,7 @@
       const top = section.getBoundingClientRect().top;
       if (top <= 120 || atEnd) current = i;
     });
-    // Research and News share a row on wide screens.
     const chosen = links.findIndex(link => link.hash === location.hash);
-    if (sections[chosen]?.offsetTop === sections[current].offsetTop) {
-      current = chosen;
-    } else if (current > 0 && sections[current - 1].offsetTop === sections[current].offsetTop) {
-      current--;
-    }
     if (atEnd && sections[chosen]?.getBoundingClientRect().top >= 0) current = chosen;
     if (activeLink === links[current]) return;
     activeLink?.removeAttribute('aria-current');
