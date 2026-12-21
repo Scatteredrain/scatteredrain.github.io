@@ -8,7 +8,7 @@ years:
 projects:
   - short_name: GI-VLP
     venue: GitHub 2026
-    title: GI-VLP
+    title: A vision-language foundation model learned from unstructured clinical records for diverse gastrointestinal endoscopy tasks
     links:
       code: https://github.com/Scatteredrain/GI-VLP
 
