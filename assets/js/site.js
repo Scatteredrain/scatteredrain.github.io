@@ -126,6 +126,7 @@ if (copyButton) {
   copyButton.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(citation.textContent);
+      document.dispatchEvent(new Event('citation:copied'));
       copyButton.textContent = 'Copied!';
     } catch {
       window.getSelection().selectAllChildren(citation);

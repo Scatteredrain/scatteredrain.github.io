@@ -1,4 +1,4 @@
-{% if page.analytics != false %}
+{% if page.analytics != false and jekyll.environment == 'production' %}
 
 <!-- Global site tag (gtag.js) - Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics_id }}"></script>
@@ -12,6 +12,7 @@
 
 <!-- GoatCounter -->
 <script data-goatcounter="https://yezey.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://gc.zgo.at/count.js"></script>
+<script src="{{ 'assets/js/research-metrics.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
 
 {% endif %}

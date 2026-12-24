@@ -177,6 +177,7 @@ preprints:
       - name: Si-Yuan Cao
 
   - title: "Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration"
+    short_name: Decision-Native
     venue: arXiv · Nov 2026
     links:
       arxiv: https://arxiv.org/abs/2611.32993
@@ -202,6 +203,7 @@ preprints:
         corresponding: true
 
   - title: "PPGL-Swarm: Integrated Multimodal Risk Stratification and Hereditary Syndrome Detection in Pheochromocytoma and Paraganglioma"
+    short_name: PPGL-Swarm
     venue: arXiv · Mar 2026
     links:
       arxiv: https://arxiv.org/abs/2603.21700
